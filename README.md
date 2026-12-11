@@ -1,14 +1,76 @@
-# PirateMaker
-Project files for a Mario Maker inspired game
-Made by Christian Koch / Clear Code 
+# Level Loom
+
+A Mario Maker inspired game and level editor. You draw a level in the editor, press Enter, and play it.
+Made by Christian Koch / Clear Code. This copy is named Level Loom.
+
+## Folder layout
+
+- `code/` - all the code. It holds step folders for learning, one finished single-file game, and this guide.
+  See [code/README.md](code/README.md).
+- `audio/` - the sound files. See [audio/README.md](audio/README.md).
+- `graphics/` - the images. See [graphics/README.md](graphics/README.md).
+
+## The step folders
+
+`code/` has 29 step folders, `00_start_code` to `28_finish`.
+Each one is a small, complete program. A step only adds what it needs, so a beginner can read it.
+`00_start_code` is the bare start: it holds only `main.py`, `editor.py` and `settings.py`, and those files are unchanged from the first commit.
+
+## How to run
+
+You need Python 3 and pygame (`pip install pygame`).
+
+Play the finished game from a step folder:
+
+```
+cd code/28_finish
+python main.py
+```
+
+Or play the single-file version:
+
+```
+cd code
+python levelloom.py
+```
+
+To run an early step, use its own folder, for example `cd code/03_menu` then `python main.py`.
+
+## Controls
+
+Editor:
+
+- Left and right arrow keys - choose the next or previous item.
+- Left mouse button - place the item.
+- Right mouse button - remove the item.
+- Middle mouse button - pan the view. Mouse wheel - scroll sideways. Ctrl + wheel - scroll up and down.
+- Left mouse button on an object - drag it.
+- `Enter` - play the level you drew.
+
+Game:
+
+- Left and right arrow keys - move. `Space` - jump.
+- `Escape` - go back to the editor.
+
+In `28_finish` and in `levelloom.py`:
+
+- `P` - pause and resume. A dark overlay with text shows while paused.
+- `F3` - show or hide the frame rate.
+- `F11` - switch between windowed and fullscreen.
+
+## How long the project takes to code
+
+About 50 to 70 hours for one developer who knows Python and pygame. That is 2 to 3 weeks at 4 hours a day.
+The time table per part is in [code/README.md](code/README.md).
+
+## License and credits
 
 The code is public domain / CC0. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.
-Attribution would be appreciated but is not required. 
-More information on the license: https://creativecommons.org/publicdomain/zero/1.0/
+Attribution would be appreciated but is not required.
+More information: https://creativecommons.org/publicdomain/zero/1.0/
 
-The artwork is from Pixelfrog and can be found here: https://pixelfrog-assets.itch.io/treasure-hunters
-It is also published under a CC0 license. 
+The artwork is from Pixelfrog: https://pixelfrog-assets.itch.io/treasure-hunters (also CC0).
 
-The 2 pieces of background music are: 
+The 2 pieces of background music are:
 explorer theme - https://opengameart.org/content/8-bit-explorer-theme
-adventure theme/ SuperHero - https://opengameart.org/content/adventure-theme
+adventure theme / SuperHero - https://opengameart.org/content/adventure-theme
