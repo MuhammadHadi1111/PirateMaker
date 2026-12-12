@@ -9,10 +9,10 @@ Follow it from the first line to the last. Each step folder runs on its own, so 
 | --- | --- | --- |
 | 1 | `graphics/` | Look at the images first. You do not write them. See [graphics/README.md](graphics/README.md). |
 | 2 | `code/` | Write all the code here. Use the order below. See [code/README.md](code/README.md). |
-| 3 | `audio/` | Look at the sounds last. Only `code/27_audio` and `code/28_final` play them. See [audio/README.md](audio/README.md). |
+| 3 | `audio/` | Look at the sounds last. Only `code/audio` and `code/final` play them. See [audio/README.md](audio/README.md). |
 
-The images come first because the editor shows them from step 02.
-The sounds come last because the game gets sound only in step 27.
+The images come first because the editor shows them from the second step, `custom_cursor`.
+The sounds come last because the game gets sound only in the `audio` step.
 
 ## Step 2 - the files inside one step folder, in this order
 
@@ -29,49 +29,49 @@ The sounds come last because the game gets sound only in step 27.
 
 A file only uses files that come before it in this table. Write them in this order and you never import something you have not written yet.
 
-Not every step has all eight files yet. `support.py` starts in step 06, `timer.py` in step 11, `menu.py` in step 03, `sprites.py` in step 17 and `level.py` in step 16.
+Not every step has all eight files yet. `support.py` starts in `terrain_neighbors`, `timer.py` in `object_rate_limit`, `menu.py` in `item_menu`, `sprites.py` in `level_terrain_player` and `level.py` in `scene_transition`.
 
-## Step 3 - the step folders, from 00 to 28
+## Step 3 - the 29 step folders, in this order
 
 Open one folder at a time. Copy the folder before it, then change only the files in the "files you change" column.
 
 | Step | New files | Files you change | What you learn | Images and sounds you see |
 | --- | --- | --- | --- | --- |
-| `00_project_setup` | `main.py`, `editor.py`, `settings.py` | - | A window opens and closes. | none |
-| `01_editor_origin` | - | `editor.py`, `settings.py` | The origin point and the grid lines. | none |
-| `02_custom_cursor` | - | `main.py` | A custom mouse cursor. | `graphics/cursors` |
-| `03_item_menu` | `menu.py` | `editor.py`, `settings.py` | The item menu with clickable buttons. | `graphics/menu` and the item icons |
-| `04_canvas_tile` | - | `editor.py`, `settings.py` | One grid cell can hold terrain, water, a coin or an enemy. | none |
-| `05_tile_drawing` | - | `editor.py` | Draw the placed cells on the screen. | `graphics/terrain` |
-| `06_terrain_neighbors` | `support.py` | `editor.py`, `main.py` | Terrain images that match their neighbors, letters A to H. | `graphics/terrain` |
-| `07_water_tiles` | - | `editor.py` | Water with a surface part and a deep part. | `graphics/terrain` |
-| `08_animations` | - | `editor.py` | Animated water and item frames. | `graphics/terrain` |
-| `09_tile_deletion` | - | `editor.py` | Remove a tile with the right mouse button. | none |
-| `10_canvas_objects` | - | `editor.py`, `support.py` | Objects you can place and drag, such as palms and the player. | `graphics/player`, `graphics/terrain` |
-| `11_object_rate_limit` | `timer.py` | `editor.py` | A time limit between two placements. | none |
-| `12_placement_preview` | - | `editor.py` | A ghost preview and a selection frame. | `graphics/preview`, `graphics/cursors/handle.png` |
-| `13_sky_and_clouds` | - | `editor.py` | The sky, the horizon and drifting clouds. | `graphics/clouds` |
-| `14_grid_export` | - | `editor.py` | Turn the drawn cells into the level grid. Enter does nothing yet. | none |
-| `15_draw_order_fix` | - | `editor.py` | Fix the draw order of terrain and water. Enter still does nothing. | none |
-| `16_scene_transition` | `level.py` | `editor.py`, `main.py` | The round wipe and the first switch to a level. | none |
-| `17_level_terrain_player` | `sprites.py` | `level.py`, `main.py` | First playable build: terrain and the player. | `graphics/terrain/land`, `graphics/player` |
-| `18_animated_water` | - | `level.py`, `sprites.py`, `main.py` | Animated water and palms in the level. | `graphics/terrain/water`, `graphics/terrain/palm` |
-| `19_coins_and_enemies` | - | `level.py`, `main.py`, `sprites.py` | Coins, enemies and the layer order. | `graphics/items`, `graphics/enemies` |
-| `20_player_movement` | - | `level.py`, `main.py`, `sprites.py` | Movement, gravity and collision. | `graphics/player` |
-| `21_player_animation` | - | `level.py`, `main.py`, `sprites.py` | Player animations: idle, run, jump and fall. | `graphics/player` |
-| `22_camera_follow` | - | `level.py`, `sprites.py` | The camera follows the player. | none |
-| `23_shell_enemy` | - | `level.py`, `main.py`, `sprites.py` | The shell enemy that shoots pearls. | `graphics/enemies` |
-| `24_tooth_enemy` | - | `level.py`, `sprites.py` | The tooth enemy that walks and turns. | `graphics/enemies` |
-| `25_damage_system` | - | `level.py`, `sprites.py` | Damage and a short time with no damage. | `graphics/enemies` |
-| `26_level_background` | - | `level.py`, `main.py`, `sprites.py` | Sky, horizon and clouds inside the played level. | `graphics/clouds` |
-| `27_audio` | - | `editor.py`, `level.py`, `main.py`, `sprites.py` | Coin, hit and jump sounds, plus the music. | all of `audio/` |
-| `28_final` | - | `main.py`, `editor.py` | Pause with `P`, frame rate with `F3`, fullscreen with `F11`. | none |
+| `project_setup` | `main.py`, `editor.py`, `settings.py` | - | A window opens and closes. | none |
+| `editor_origin` | - | `editor.py`, `settings.py` | The origin point and the grid lines. | none |
+| `custom_cursor` | - | `main.py` | A custom mouse cursor. | `graphics/cursors` |
+| `item_menu` | `menu.py` | `editor.py`, `settings.py` | The item menu with clickable buttons. | `graphics/menu` and the item icons |
+| `canvas_tile` | - | `editor.py`, `settings.py` | One grid cell can hold terrain, water, a coin or an enemy. | none |
+| `tile_drawing` | - | `editor.py` | Draw the placed cells on the screen. | `graphics/terrain` |
+| `terrain_neighbors` | `support.py` | `editor.py`, `main.py` | Terrain images that match their neighbors, letters A to H. | `graphics/terrain` |
+| `water_tiles` | - | `editor.py` | Water with a surface part and a deep part. | `graphics/terrain` |
+| `animations` | - | `editor.py` | Animated water and item frames. | `graphics/terrain` |
+| `tile_deletion` | - | `editor.py` | Remove a tile with the right mouse button. | none |
+| `canvas_objects` | - | `editor.py`, `support.py` | Objects you can place and drag, such as palms and the player. | `graphics/player`, `graphics/terrain` |
+| `object_rate_limit` | `timer.py` | `editor.py` | A time limit between two placements. | none |
+| `placement_preview` | - | `editor.py` | A ghost preview and a selection frame. | `graphics/preview`, `graphics/cursors/handle.png` |
+| `sky_and_clouds` | - | `editor.py` | The sky, the horizon and drifting clouds. | `graphics/clouds` |
+| `grid_export` | - | `editor.py` | Turn the drawn cells into the level grid. Enter does nothing yet. | none |
+| `draw_order_fix` | - | `editor.py` | Fix the draw order of terrain and water. Enter still does nothing. | none |
+| `scene_transition` | `level.py` | `editor.py`, `main.py` | The round wipe and the first switch to a level. | none |
+| `level_terrain_player` | `sprites.py` | `level.py`, `main.py` | First playable build: terrain and the player. | `graphics/terrain/land`, `graphics/player` |
+| `animated_water` | - | `level.py`, `sprites.py`, `main.py` | Animated water and palms in the level. | `graphics/terrain/water`, `graphics/terrain/palm` |
+| `coins_and_enemies` | - | `level.py`, `main.py`, `sprites.py` | Coins, enemies and the layer order. | `graphics/items`, `graphics/enemies` |
+| `player_movement` | - | `level.py`, `main.py`, `sprites.py` | Movement, gravity and collision. | `graphics/player` |
+| `player_animation` | - | `level.py`, `main.py`, `sprites.py` | Player animations: idle, run, jump and fall. | `graphics/player` |
+| `camera_follow` | - | `level.py`, `sprites.py` | The camera follows the player. | none |
+| `shell_enemy` | - | `level.py`, `main.py`, `sprites.py` | The shell enemy that shoots pearls. | `graphics/enemies` |
+| `tooth_enemy` | - | `level.py`, `sprites.py` | The tooth enemy that walks and turns. | `graphics/enemies` |
+| `damage_system` | - | `level.py`, `sprites.py` | Damage and a short time with no damage. | `graphics/enemies` |
+| `level_background` | - | `level.py`, `main.py`, `sprites.py` | Sky, horizon and clouds inside the played level. | `graphics/clouds` |
+| `audio` | - | `editor.py`, `level.py`, `main.py`, `sprites.py` | Coin, hit and jump sounds, plus the music. | all of `audio/` |
+| `final` | - | `main.py`, `editor.py` | Pause with `P`, frame rate with `F3`, fullscreen with `F11`. | none |
 
-Step `28_final` is the finished game. Run it with `python main.py` inside that folder.
+Step `final` is the finished game. Run it with `python main.py` inside that folder.
 
 ## Step 4 - the one-file version
 
-After step 28, read `code/levelloom.py`. It is the same game in one file, cut into named sections.
+After `final`, read `code/levelloom.py`. It is the same game in one file, cut into named sections.
 The sections follow the file order above:
 
 1. Settings (`settings.py`)
@@ -89,7 +89,7 @@ Read it from top to bottom. A section only uses the sections above it.
 
 ```
 graphics/  ->  look only
-code/00_project_setup  ->  code/01 ... -> code/28_final   (settings, support, timer, menu, sprites, level, editor, main)
+code/project_setup  ->  ...  ->  code/final   (settings, support, timer, menu, sprites, level, editor, main)
 code/levelloom.py  ->  the same code in one file
 audio/  ->  look only
 ```
