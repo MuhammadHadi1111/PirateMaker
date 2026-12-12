@@ -11,6 +11,7 @@ Made by Christian Koch / Clear Code. This copy is named Level Loom.
 - `graphics/` - the images. See [graphics/README.md](graphics/README.md).
 
 The order to build the whole project, folder by folder and file by file, is in [CODING_ORDER.md](CODING_ORDER.md).
+If you want to type the code yourself, start with [TYPING_GUIDE.md](TYPING_GUIDE.md). It gives the method and the traps to avoid.
 
 ## The step folders
 
@@ -72,8 +73,13 @@ In `final` and in `levelloom.py`:
 
 ## How long the project takes to code
 
-About 50 to 70 hours for one developer who knows Python and pygame. That is 2 to 3 weeks at 4 hours a day.
-The time table per part is in [code/README.md](code/README.md).
+The finished game is about 1,100 lines of code in 8 files. The 29 steps add up to about 1,235 lines to type.
+
+- Read the code and run the steps: about 5 to 10 hours.
+- Write it yourself with the step files next to you: about 20 to 30 hours.
+- Type every line as a beginner and fix your own errors: about 50 to 70 hours. That is 2 to 3 weeks at 4 hours a day.
+
+The method for typing it by hand is in [TYPING_GUIDE.md](TYPING_GUIDE.md).
 
 ## License and credits
 

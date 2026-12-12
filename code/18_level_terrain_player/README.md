@@ -23,4 +23,21 @@ python main.py
 
 The images come from `graphics/` and the sounds from `audio/`, two folders up.
 
+## Type it by hand
+
+You type about 45 lines in this step. Keep the finished file open and type what you see.
+
+| File | Where | Lines to add | Lines to delete |
+| --- | --- | --- | --- |
+| `sprites.py` | the whole file | 28 | 0 |
+| `level.py` | top of the file | 1 | 0 |
+| `level.py` | `Level.__init__` | 3 | 1 |
+| `level.py` | `Level.build_level` | 7 | 0 |
+| `level.py` | `Level.run` | 3 | 1 |
+| `main.py` | `Main.switch` | 3 | 1 |
+
+Use a tab for each indent, not spaces. The finished files use tabs.
+If your code does not start, compare your file with the finished one in this folder, line by line.
+More tips: [TYPING_GUIDE.md](../../TYPING_GUIDE.md).
+
 The step before is `17_scene_transition`. The step after is `19_animated_water`.

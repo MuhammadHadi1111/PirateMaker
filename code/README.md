@@ -5,7 +5,7 @@ This folder holds everything you run:
 - `levelloom.py` - the whole game in one file. Use it to see the finished code in one place.
 - `check_steps.py` - starts every step folder for a few frames, with no window, and tells you which ones fail.
 - 29 step folders, from `01_project_setup` to `29_final`. Each one is a small complete program. The number at the start of the name is the order, so you can read them in name order.
-- A `README.md` inside every step folder: what that step shows, which files it adds or changes, and how to run it.
+- A `README.md` inside every step folder: what that step shows, which files it adds or changes, how many lines to type, and how to run it.
 
 Every step folder uses the same image and sound folders: `../../graphics` and `../../audio`, relative to the step folder.
 
@@ -148,7 +148,8 @@ A section only uses code from the sections above it, so you can read the file fr
 
 ## How long the project takes to code
 
-About 50 to 70 hours for one developer who knows Python and pygame.
+About 50 to 70 hours for a beginner who types every line by hand. About 20 to 30 hours if you already know Python and pygame.
+The method to type it by hand is in [TYPING_GUIDE.md](../TYPING_GUIDE.md).
 
 | Part | Time |
 | --- | --- |

@@ -22,4 +22,22 @@ python main.py
 
 The images come from `graphics/` and the sounds from `audio/`, two folders up.
 
+## Type it by hand
+
+You type about 40 lines in this step. Keep the finished file open and type what you see.
+
+| File | Where | Lines to add | Lines to delete |
+| --- | --- | --- | --- |
+| `editor.py` | `Editor.__init__` | 2 | 0 |
+| `editor.py` | `Editor.get_current_cell` | 11 | 0 |
+| `editor.py` | `Editor.event_loop` | 1 | 0 |
+| `editor.py` | `Editor.canvas_add` | 9 | 0 |
+| `editor.py` | `CanvasTile` | 1 | 0 |
+| `editor.py` | `CanvasTile.__init__` | 9 | 0 |
+| `editor.py` | `CanvasTile.add_id` | 7 | 0 |
+
+Use a tab for each indent, not spaces. The finished files use tabs.
+If your code does not start, compare your file with the finished one in this folder, line by line.
+More tips: [TYPING_GUIDE.md](../../TYPING_GUIDE.md).
+
 The step before is `04_item_menu`. The step after is `06_tile_drawing`.

@@ -23,4 +23,18 @@ python main.py
 
 The images come from `graphics/` and the sounds from `audio/`, two folders up.
 
+## Type it by hand
+
+You type about 81 lines in this step. Type each file from its top to its bottom.
+
+| File | Lines |
+| --- | --- |
+| `settings.py` | 50 |
+| `editor.py` | 14 |
+| `main.py` | 17 |
+
+Use a tab for each indent, not spaces. The finished files use tabs.
+If your code does not start, compare your file with the finished one in this folder, line by line.
+More tips: [TYPING_GUIDE.md](../../TYPING_GUIDE.md).
+
 The step after is `02_editor_origin`.
