@@ -14,9 +14,10 @@ The order to build the whole project, folder by folder and file by file, is in [
 
 ## The step folders
 
-`code/` has 29 step folders. The folder names do not hold a number, so the order is the table in [CODING_ORDER.md](CODING_ORDER.md).
+`code/` has 29 step folders. Each folder name starts with its number, from `01_project_setup` to `29_final`, so the order is in the name.
 Each one is a small, complete program. A step only adds what it needs, so a beginner can read it.
-`project_setup` is the bare start: it holds only `main.py`, `editor.py` and `settings.py`, and it loads no images.
+`01_project_setup` is the bare start: it holds only `main.py`, `editor.py` and `settings.py`, and it loads no images.
+Every step folder has a `README.md` with the files of that step and how to run it.
 
 ## How to run
 
@@ -32,7 +33,7 @@ pip install -r requirements.txt
 Play the finished game from a step folder:
 
 ```
-cd code/final
+cd code/29_final
 python main.py
 ```
 
@@ -43,7 +44,9 @@ cd code
 python levelloom.py
 ```
 
-To run an early step, use its own folder, for example `cd code/item_menu` then `python main.py`.
+To run an early step, use its own folder, for example `cd code/04_item_menu` then `python main.py`.
+
+To check that every step still starts, run `python code/check_steps.py`. It opens each step with no window and no sound, stops after 120 frames, and prints how many steps passed.
 
 ## Controls
 

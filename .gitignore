@@ -1,0 +1,13 @@
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+
+# Local virtual environments
+.venv/
+venv/

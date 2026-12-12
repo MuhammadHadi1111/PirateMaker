@@ -1,7 +1,7 @@
 # Level Loom - the audio folder
 
 This folder holds the 5 sound files. The code loads them with `pygame.mixer.Sound('../../audio/<file>')` from a step folder, or `../audio/<file>` from `levelloom.py`.
-The `audio` step folder adds the sounds to the game. The 27 step folders before it run without them.
+The step folder `code/28_sound` adds the sounds to the game. The 27 step folders before it run without them.
 
 ## Music
 
