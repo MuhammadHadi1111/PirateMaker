@@ -10,6 +10,8 @@ Made by Christian Koch / Clear Code. This copy is named Level Loom.
 - `audio/` - the sound files. See [audio/README.md](audio/README.md).
 - `graphics/` - the images. See [graphics/README.md](graphics/README.md).
 
+The order to build the whole project, folder by folder and file by file, is in [CODING_ORDER.md](CODING_ORDER.md).
+
 ## The step folders
 
 `code/` has 29 step folders, `00_start_code` to `28_finish`.

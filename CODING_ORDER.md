@@ -1,0 +1,95 @@
+# Level Loom - the order to code the files
+
+This file gives one order for the whole project.
+Follow it from the first line to the last. Each step folder runs on its own, so you can stop at any step.
+
+## Step 1 - the three main folders, in this order
+
+| Order | Folder | What to do there |
+| --- | --- | --- |
+| 1 | `graphics/` | Look at the images first. You do not write them. See [graphics/README.md](graphics/README.md). |
+| 2 | `code/` | Write all the code here. Use the order below. See [code/README.md](code/README.md). |
+| 3 | `audio/` | Look at the sounds last. Only `code/27_sound` and `code/28_finish` play them. See [audio/README.md](audio/README.md). |
+
+The images come first because the editor shows them from step 02.
+The sounds come last because the game gets sound only in step 27.
+
+## Step 2 - the files inside one step folder, in this order
+
+| Order | File | Why it comes here |
+| --- | --- | --- |
+| 1 | `settings.py` | Holds the numbers, the colors and the paths. It uses no other file. |
+| 2 | `support.py` | Small helpers that load images. It uses only `settings.py`. |
+| 3 | `timer.py` | A short countdown. It uses no other file. |
+| 4 | `menu.py` | The item menu. It uses `settings.py`. |
+| 5 | `sprites.py` | The game objects. It uses `settings.py` and `timer.py`. |
+| 6 | `level.py` | The played level. It uses `settings.py` and `sprites.py`. |
+| 7 | `editor.py` | The level editor. It uses `settings.py`, `menu.py`, `timer.py` and `support.py`. |
+| 8 | `main.py` | Starts the program and holds the main loop. It uses every file above. |
+
+A file only uses files that come before it in this table. Write them in this order and you never import something you have not written yet.
+
+Not every step has all eight files yet. `support.py` starts in step 06, `timer.py` in step 11, `menu.py` in step 03, `sprites.py` in step 17 and `level.py` in step 16.
+
+## Step 3 - the step folders, from 00 to 28
+
+Open one folder at a time. Copy the folder before it, then change only the files in the "files you change" column.
+
+| Step | New files | Files you change | What you learn | Images and sounds you see |
+| --- | --- | --- | --- | --- |
+| `00_start_code` | `main.py`, `editor.py`, `settings.py` | - | A window opens and closes. | none |
+| `01_origin_lines` | - | `editor.py`, `settings.py` | The origin point and the grid lines. | none |
+| `02_cursor` | - | `main.py` | A custom mouse cursor. | `graphics/cursors` |
+| `03_menu` | `menu.py` | `editor.py`, `settings.py` | The item menu with clickable buttons. | `graphics/menu` and the item icons |
+| `04_canvas_tile` | - | `editor.py`, `settings.py` | One grid cell can hold terrain, water, a coin or an enemy. | none |
+| `05_level_drawing` | - | `editor.py` | Draw the placed cells on the screen. | `graphics/terrain` |
+| `06_terrain` | `support.py` | `editor.py`, `main.py` | Terrain images that match their neighbors, letters A to H. | `graphics/terrain` |
+| `07_water` | - | `editor.py` | Water with a surface part and a deep part. | `graphics/terrain` |
+| `08_animations` | - | `editor.py` | Animated water and item frames. | `graphics/terrain` |
+| `09_deleting` | - | `editor.py` | Remove a tile with the right mouse button. | none |
+| `10_objects` | - | `editor.py`, `support.py` | Objects you can place and drag, such as palms and the player. | `graphics/player`, `graphics/terrain` |
+| `11_more_on_objects` | `timer.py` | `editor.py` | A time limit between two placements. | none |
+| `12_preview` | - | `editor.py` | A ghost preview and a selection frame. | `graphics/preview`, `graphics/cursors/handle.png` |
+| `13_sky` | - | `editor.py` | The sky, the horizon and drifting clouds. | `graphics/clouds` |
+| `14_export` | - | `editor.py` | Turn the drawn cells into the level grid. Enter does nothing yet. | none |
+| `15_drawing_fix` | - | `editor.py` | Fix the draw order of terrain and water. Enter still does nothing. | none |
+| `16_transition` | `level.py` | `editor.py`, `main.py` | The round wipe and the first switch to a level. | none |
+| `17_placing_terrain_and_player` | `sprites.py` | `level.py`, `main.py` | First playable build: terrain and the player. | `graphics/terrain/land`, `graphics/player` |
+| `18_animated_tiles` | - | `level.py`, `sprites.py`, `main.py` | Animated water and palms in the level. | `graphics/terrain/water`, `graphics/terrain/palm` |
+| `19_drawing_rest` | - | `level.py`, `main.py`, `sprites.py` | Coins, enemies and the layer order. | `graphics/items`, `graphics/enemies` |
+| `20_player_movement` | - | `level.py`, `main.py`, `sprites.py` | Movement, gravity and collision. | `graphics/player` |
+| `21_player_graphics` | - | `level.py`, `main.py`, `sprites.py` | Player animations: idle, run, jump and fall. | `graphics/player` |
+| `22_camera` | - | `level.py`, `sprites.py` | The camera follows the player. | none |
+| `23_shell` | - | `level.py`, `main.py`, `sprites.py` | The shell enemy that shoots pearls. | `graphics/enemies` |
+| `24_tooth` | - | `level.py`, `sprites.py` | The tooth enemy that walks and turns. | `graphics/enemies` |
+| `25_damage` | - | `level.py`, `sprites.py` | Damage and a short time with no damage. | `graphics/enemies` |
+| `26_level_sky` | - | `level.py`, `main.py`, `sprites.py` | Sky, horizon and clouds inside the played level. | `graphics/clouds` |
+| `27_sound` | - | `editor.py`, `level.py`, `main.py`, `sprites.py` | Coin, hit and jump sounds, plus the music. | all of `audio/` |
+| `28_finish` | - | `main.py`, `editor.py` | Pause with `P`, frame rate with `F3`, fullscreen with `F11`. | none |
+
+Step `28_finish` is the finished game. Run it with `python main.py` inside that folder.
+
+## Step 4 - the one-file version
+
+After step 28, read `code/levelloom.py`. It is the same game in one file, cut into named sections.
+The sections follow the file order above:
+
+1. Settings (`settings.py`)
+2. Asset loading helpers (`support.py`)
+3. Timer (`timer.py`)
+4. Editor menu (`menu.py`)
+5. Game sprites (`sprites.py`)
+6. Playable level (`level.py`)
+7. Level editor (`editor.py`)
+8. Main and transition (`main.py`)
+
+Read it from top to bottom. A section only uses the sections above it.
+
+## Short version
+
+```
+graphics/  ->  look only
+code/00_start_code  ->  code/01 ... -> code/28_finish   (settings, support, timer, menu, sprites, level, editor, main)
+code/levelloom.py  ->  the same code in one file
+audio/  ->  look only
+```

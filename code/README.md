@@ -107,10 +107,10 @@ Draws the sky, horizon, sea and moving clouds, collects coins, plays the coin an
 | `19_drawing_rest` | Draws coins, enemies and the layer order. |
 | `20_player_movement` | The camera and player movement with gravity. |
 | `21_player_graphics` | Player animations: idle, run, jump and fall. |
-| `22_camera` | Camera follow with level limits. |
+| `22_camera` | The camera follows the player. |
 | `23_shell` | The shell enemy that shoots pearls. |
 | `24_tooth` | The walking tooth enemy. |
-| `25_damage` | Damage, a short invulnerability time and the hit sound. |
+| `25_damage` | Damage and a short time with no damage. |
 | `26_level_sky` | Sky, horizon and clouds inside the played level. |
 | `27_sound` | Coin, hit and jump sounds, plus the background music. |
 | `28_finish` | The complete game, plus pause, frame rate and fullscreen. |
