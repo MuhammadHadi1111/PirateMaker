@@ -14,9 +14,9 @@ The order to build the whole project, folder by folder and file by file, is in [
 
 ## The step folders
 
-`code/` has 29 step folders, `00_start_code` to `28_finish`.
+`code/` has 29 step folders, `00_project_setup` to `28_final`.
 Each one is a small, complete program. A step only adds what it needs, so a beginner can read it.
-`00_start_code` is the bare start: it holds only `main.py`, `editor.py` and `settings.py`, and those files are unchanged from the first commit.
+`00_project_setup` is the bare start: it holds only `main.py`, `editor.py` and `settings.py`, and those files are unchanged from the first commit.
 
 ## How to run
 
@@ -32,7 +32,7 @@ pip install -r requirements.txt
 Play the finished game from a step folder:
 
 ```
-cd code/28_finish
+cd code/28_final
 python main.py
 ```
 
@@ -43,7 +43,7 @@ cd code
 python levelloom.py
 ```
 
-To run an early step, use its own folder, for example `cd code/03_menu` then `python main.py`.
+To run an early step, use its own folder, for example `cd code/03_item_menu` then `python main.py`.
 
 ## Controls
 
@@ -61,7 +61,7 @@ Game:
 - Left and right arrow keys - move. `Space` - jump.
 - `Escape` - go back to the editor.
 
-In `28_finish` and in `levelloom.py`:
+In `28_final` and in `levelloom.py`:
 
 - `P` - pause and resume. A dark overlay with text shows while paused.
 - `F3` - show or hide the frame rate.

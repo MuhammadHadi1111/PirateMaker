@@ -3,29 +3,29 @@
 This folder holds everything you run:
 
 - `levelloom.py` - the whole game in one file. Use it to see the finished code in one place.
-- `00_start_code` to `28_finish` - 29 step folders. Each one is a small complete program. Read them in order.
+- `00_project_setup` to `28_final` - 29 step folders. Each one is a small complete program. Read them in order.
 
 Every step folder uses the same image and sound folders: `../../graphics` and `../../audio`, relative to the step folder.
 
 ## How to run
 
 ```
-cd code/28_finish
+cd code/28_final
 python main.py
 ```
 
-The bare start code is `code/00_start_code`. Its three files are unchanged from the first commit and still point at `../graphics` and `../audio`, because it was written to sit one level higher. It loads no images, so it runs fine.
+The bare start code is `code/00_project_setup`. Its three files are unchanged from the first commit and still point at `../graphics` and `../audio`, because it was written to sit one level higher. It loads no images, so it runs fine.
 
 ## The files in a step folder
 
-A step folder only holds the files it needs yet. `28_finish` has all eight.
+A step folder only holds the files it needs yet. `28_final` has all eight.
 
 ### `main.py` - the program start
 
 Makes the window, loads every image and sound into one place, and starts the round wipe transition.
 Then it runs the main loop: read the keys, update the editor or the level, draw, repeat.
 It switches between the editor and the played level with the `switch` method.
-In `28_finish` it also holds the extra controls: pause with `P`, frame rate with `F3` and fullscreen with `F11`.
+In `28_final` it also holds the extra controls: pause with `P`, frame rate with `F3` and fullscreen with `F11`.
 
 ### `settings.py` - the shared values
 
@@ -85,41 +85,41 @@ Draws the sky, horizon, sea and moving clouds, collects coins, plays the coin an
 
 | Step | What it adds |
 | --- | --- |
-| `00_start_code` | The bare start: a white window and a quit handler. Files unchanged from the first commit. |
-| `01_origin_lines` | The editor origin point and the tile grid lines. |
-| `02_cursor` | A custom mouse cursor. |
-| `03_menu` | The item menu with clickable buttons. |
+| `00_project_setup` | The bare start: a white window and a quit handler. Files unchanged from the first commit. |
+| `01_editor_origin` | The editor origin point and the tile grid lines. |
+| `02_custom_cursor` | A custom mouse cursor. |
+| `03_item_menu` | The item menu with clickable buttons. |
 | `04_canvas_tile` | The grid data model: a cell can hold terrain, water, a coin or an enemy. |
-| `05_level_drawing` | Draws placed tiles on the screen. |
-| `06_terrain` | Terrain images that match their neighbors (the A to H system). |
-| `07_water` | Water tiles with a surface part and a deep part. |
+| `05_tile_drawing` | Draws placed tiles on the screen. |
+| `06_terrain_neighbors` | Terrain images that match their neighbors (the A to H system). |
+| `07_water_tiles` | Water tiles with a surface part and a deep part. |
 | `08_animations` | Animated water and item frames. |
-| `09_deleting` | Removes tiles with the right mouse button. |
-| `10_objects` | Objects you can place, such as palms and the player. |
-| `11_more_on_objects` | The timer helper and the object placement rate limit. |
-| `12_preview` | A ghost preview and a selection frame. |
-| `13_sky` | The sky, the horizon and drifting clouds. |
-| `14_export` | Builds the level grid from the drawn cells. |
-| `15_drawing_fix` | Fixes the draw order of terrain and water. |
-| `16_transition` | The round wipe transition between editor and level. |
-| `17_placing_terrain_and_player` | First playable build: terrain and the player. |
-| `18_animated_tiles` | Animated water and scenery in the level. |
-| `19_drawing_rest` | Draws coins, enemies and the layer order. |
+| `09_tile_deletion` | Removes tiles with the right mouse button. |
+| `10_canvas_objects` | Objects you can place, such as palms and the player. |
+| `11_object_rate_limit` | The timer helper and the object placement rate limit. |
+| `12_placement_preview` | A ghost preview and a selection frame. |
+| `13_sky_and_clouds` | The sky, the horizon and drifting clouds. |
+| `14_grid_export` | Builds the level grid from the drawn cells. |
+| `15_draw_order_fix` | Fixes the draw order of terrain and water. |
+| `16_scene_transition` | The round wipe transition between editor and level. |
+| `17_level_terrain_player` | First playable build: terrain and the player. |
+| `18_animated_water` | Animated water and scenery in the level. |
+| `19_coins_and_enemies` | Draws coins, enemies and the layer order. |
 | `20_player_movement` | The camera and player movement with gravity. |
-| `21_player_graphics` | Player animations: idle, run, jump and fall. |
-| `22_camera` | The camera follows the player. |
-| `23_shell` | The shell enemy that shoots pearls. |
-| `24_tooth` | The walking tooth enemy. |
-| `25_damage` | Damage and a short time with no damage. |
-| `26_level_sky` | Sky, horizon and clouds inside the played level. |
-| `27_sound` | Coin, hit and jump sounds, plus the background music. |
-| `28_finish` | The complete game, plus pause, frame rate and fullscreen. |
+| `21_player_animation` | Player animations: idle, run, jump and fall. |
+| `22_camera_follow` | The camera follows the player. |
+| `23_shell_enemy` | The shell enemy that shoots pearls. |
+| `24_tooth_enemy` | The walking tooth enemy. |
+| `25_damage_system` | Damage and a short time with no damage. |
+| `26_level_background` | Sky, horizon and clouds inside the played level. |
+| `27_audio` | Coin, hit and jump sounds, plus the background music. |
+| `28_final` | The complete game, plus pause, frame rate and fullscreen. |
 
 Steps 14 and 15 used to print the level grid to the terminal when you pressed Enter. That debug print is gone, so in those two steps Enter does nothing. Step 16 adds the transition and the first played level, so Enter works again from there on.
 
 ## The single-file version
 
-`levelloom.py` is the same finished game as `28_finish`, joined into one file.
+`levelloom.py` is the same finished game as `28_final`, joined into one file.
 It is split into named sections with comment headers, in this order:
 
 1. Settings
