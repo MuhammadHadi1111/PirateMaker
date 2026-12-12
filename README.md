@@ -18,7 +18,14 @@ Each one is a small, complete program. A step only adds what it needs, so a begi
 
 ## How to run
 
-You need Python 3 and pygame (`pip install pygame`).
+You need Python 3.10 or newer and pygame.
+Python 3.9 does not work: the level code uses `match`, and 3.9 stops with a syntax error on that word.
+
+Install pygame with the pinned version in `requirements.txt`:
+
+```
+pip install -r requirements.txt
+```
 
 Play the finished game from a step folder:
 

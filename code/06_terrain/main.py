@@ -15,7 +15,6 @@ class Main:
 
 		self.editor = Editor(self.land_tiles)
 
-		# cursor 
 		surf = load('../../graphics/cursors/mouse.png').convert_alpha()
 		cursor = pygame.cursors.Cursor((0,0), surf)
 		pygame.mouse.set_cursor(cursor)

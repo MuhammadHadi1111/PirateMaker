@@ -19,7 +19,6 @@ class Main:
 		self.transition = Transition(self.toggle)
 		self.editor = Editor(self.land_tiles, self.switch)
 
-		# cursor 
 		surf = load('../../graphics/cursors/mouse.png').convert_alpha()
 		cursor = pygame.cursors.Cursor((0,0), surf)
 		pygame.mouse.set_cursor(cursor)

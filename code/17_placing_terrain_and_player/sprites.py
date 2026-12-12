@@ -12,7 +12,6 @@ class Player(Generic):
 		super().__init__(pos, pygame.Surface((32,64)), group)
 		self.image.fill('red')
 
-		# movement
 		self.direction = vector()
 		self.pos = vector(self.rect.topleft)
 		self.speed = 300

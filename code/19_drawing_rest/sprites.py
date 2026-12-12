@@ -10,7 +10,6 @@ class Generic(pygame.sprite.Sprite):
 		self.rect = self.image.get_rect(topleft = pos)
 
 
-# simple animated objects
 class Animated(Generic):
 	def __init__(self, assets, pos, group):
 		self.animation_frames = assets
@@ -44,7 +43,6 @@ class Coin(Animated):
 		self.coin_type = coin_type
 
 
-# enemies
 class Spikes(Generic):
 	def __init__(self, surf, pos, group):
 		super().__init__(pos, surf, group)
@@ -77,7 +75,6 @@ class Player(Generic):
 		super().__init__(pos, pygame.Surface((32,64)), group)
 		self.image.fill('red')
 
-		# movement
 		self.direction = vector()
 		self.pos = vector(self.rect.topleft)
 		self.speed = 300

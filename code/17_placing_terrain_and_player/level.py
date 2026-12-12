@@ -11,7 +11,6 @@ class Level:
 		self.display_surface = pygame.display.get_surface()
 		self.switch = switch
 
-		# groups 
 		self.all_sprites = pygame.sprite.Group()
 
 		self.build_level(grid, asset_dict)

@@ -12,33 +12,26 @@ from menu import Menu
 class Editor:
 	def __init__(self, land_tiles):
 		
-		# main setup 
 		self.display_surface = pygame.display.get_surface()
 		self.canvas_data = {}
 
-		# imports 
 		self.land_tiles = land_tiles
 		self.imports()
 
-		# navigation
 		self.origin = vector()
 		self.pan_active = False
 		self.pan_offset = vector()
 
-		# support lines 
 		self.support_line_surf = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
 		self.support_line_surf.set_colorkey('green')
 		self.support_line_surf.set_alpha(30)
 
-		# selection
 		self.selection_index = 2
 		self.last_selected_cell = None
 
-		# menu 
 		self.menu = Menu()
 
 
-	# support
 	def get_current_cell(self):
 		distance_to_origin = vector(mouse_pos()) - self.origin
 
@@ -56,14 +49,12 @@ class Editor:
 
 	def check_neighbors(self, cell_pos):
 
-		# create a local cluster
 		cluster_size = 3
 		local_cluster = [
 			(cell_pos[0] + col - int(cluster_size / 2), cell_pos[1] + row - int(cluster_size / 2)) 
 			for col in range(cluster_size) 
 			for row in range(cluster_size)]
 
-		# check neighbors
 		for cell in local_cluster:
 			if cell in self.canvas_data:
 				self.canvas_data[cell].terrain_neighbors = []
@@ -72,18 +63,15 @@ class Editor:
 					neighbor_cell = (cell[0] + side[0],cell[1] + side[1])
 
 					if neighbor_cell in self.canvas_data:
-					# water top neighbor
 						if self.canvas_data[neighbor_cell].has_water and self.canvas_data[cell].has_water and name == 'A':
 							self.canvas_data[cell].water_on_top = True
 
-					# terrain neighbors
 						if self.canvas_data[neighbor_cell].has_terrain:
 							self.canvas_data[cell].terrain_neighbors.append(name)
 
 	def imports(self):
 		self.water_bottom = load('../../graphics/terrain/water/water_bottom.png')
 
-		# animations
 		self.animations = {}
 		for key, value in EDITOR_DATA.items():
 			if value['graphics']:
@@ -101,7 +89,6 @@ class Editor:
 				value['frame index'] = 0
 
 
-	# input
 	def event_loop(self):
 		for event in pygame.event.get():
 			if event.type == pygame.QUIT:
@@ -117,7 +104,6 @@ class Editor:
 
 	def pan_input(self, event):
 
-		# middle mouse button pressed / released 
 		if event.type == pygame.MOUSEBUTTONDOWN and mouse_buttons()[1]:
 			self.pan_active = True
 			self.pan_offset = vector(mouse_pos()) - self.origin
@@ -125,7 +111,6 @@ class Editor:
 		if not mouse_buttons()[1]:
 			self.pan_active = False
 
-		# mouse wheel 
 		if event.type == pygame.MOUSEWHEEL:
 			if pygame.key.get_pressed()[pygame.K_LCTRL]:
 				self.origin.y -= event.y * 50
@@ -133,7 +118,6 @@ class Editor:
 				self.origin.x -= event.y * 50
 
 
-		# panning update
 		if self.pan_active:
 			self.origin = vector(mouse_pos()) - self.pan_offset
 
@@ -175,7 +159,6 @@ class Editor:
 						del self.canvas_data[current_cell]
 					self.check_neighbors(current_cell)
 
-	# drawing 
 	def draw_tile_lines(self):
 		cols = WINDOW_WIDTH // TILE_SIZE
 		rows = WINDOW_HEIGHT// TILE_SIZE
@@ -200,7 +183,6 @@ class Editor:
 		for cell_pos, tile in self.canvas_data.items():
 			pos = self.origin + vector(cell_pos) * TILE_SIZE
 
-			# water
 			if tile.has_water:
 				if tile.water_on_top:
 					self.display_surface.blit(self.water_bottom, pos)
@@ -215,7 +197,6 @@ class Editor:
 				terrain_style = terrain_string if terrain_string in self.land_tiles else 'X'
 				self.display_surface.blit(self.land_tiles[terrain_style], pos)
 
-			# coins
 			if tile.coin:
 				frames = self.animations[tile.coin]['frames']
 				index = int(self.animations[tile.coin]['frame index'])
@@ -223,7 +204,6 @@ class Editor:
 				rect = surf.get_rect(center = (pos[0] + TILE_SIZE // 2,pos[1]+ TILE_SIZE // 2))
 				self.display_surface.blit(surf, rect)
 
-			# enemies
 			if tile.enemy:
 				frames = self.animations[tile.enemy]['frames']
 				index = int(self.animations[tile.enemy]['frame index'])
@@ -232,14 +212,11 @@ class Editor:
 				self.display_surface.blit(surf, rect)
 
 
-	# update
 	def run(self, dt):
 		self.event_loop()
 
-		# updating
 		self.animation_update(dt)
 
-		# drawing
 		self.display_surface.fill('gray')
 		self.draw_level()
 		self.draw_tile_lines()
@@ -249,21 +226,16 @@ class Editor:
 class CanvasTile:
 	def __init__(self, tile_id):
 
-		# terrain
 		self.has_terrain = False
 		self.terrain_neighbors = []
 
-		# water
 		self.has_water = False
 		self.water_on_top = False
 
-		# coin
 		self.coin = None
 
-		# enemy
 		self.enemy = None
 
-		# objects
 		self.objects = []
 
 		self.add_id(tile_id)

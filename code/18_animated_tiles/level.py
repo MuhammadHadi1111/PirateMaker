@@ -11,13 +11,11 @@ class Level:
 		self.display_surface = pygame.display.get_surface()
 		self.switch = switch
 
-		# groups 
 		self.all_sprites = pygame.sprite.Group()
 		self.coin_sprites = pygame.sprite.Group()
 
 		self.build_level(grid, asset_dict)
 
-		# additional stuff
 		self.particle_surfs = asset_dict['particle']
 
 	def build_level(self, grid, asset_dict):
@@ -51,11 +49,9 @@ class Level:
 				self.switch()
 
 	def run(self, dt):
-		# update
 		self.event_loop()
 		self.all_sprites.update(dt)
 		self.get_coins()
 
-		# drawing
 		self.display_surface.fill(SKY_COLOR)
 		self.all_sprites.draw(self.display_surface)

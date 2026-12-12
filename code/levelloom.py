@@ -5,16 +5,11 @@ from pygame.mouse import get_pos as mouse_pos
 from pygame.image import load
 from os import walk
 from random import choice, randint
-# ======================================================================
-# Settings
-# ======================================================================
-# general setup
 TILE_SIZE = 64
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
 ANIMATION_SPEED = 8
 
-# editor graphics 
 EDITOR_DATA = {
 	0: {'style': 'player', 'type': 'object', 'menu': None, 'menu_surf': None, 'preview': None, 'graphics': '../graphics/player/idle_right'},
 	1: {'style': 'sky',    'type': 'object', 'menu': None, 'menu_surf': None, 'preview': None, 'graphics': None},
@@ -61,7 +56,6 @@ LEVEL_LAYERS = {
 	'main': 5
 }
 
-# colors 
 SKY_COLOR = '#ddc6a1'
 SEA_COLOR = '#92a9ce'
 HORIZON_COLOR = '#f5f1de'
@@ -69,9 +63,6 @@ HORIZON_TOP_COLOR = '#d1aa9d'
 LINE_COLOR = 'black'
 BUTTON_BG_COLOR = '#33323d'
 BUTTON_LINE_COLOR = '#f5f1de'
-# ======================================================================
-# Asset loading helpers
-# ======================================================================
 def import_folder(path):
 	surface_list = []
 
@@ -92,9 +83,6 @@ def import_folder_dict(path):
 			surface_dict[image_name.split('.')[0]] = image_surf
 			
 	return surface_dict
-# ======================================================================
-# Timer
-# ======================================================================
 class Timer:
 	def __init__(self, duration):
 		self.duration = duration
@@ -113,9 +101,6 @@ class Timer:
 		current_time = pygame.time.get_ticks()
 		if current_time - self.start_time >= self.duration:
 			self.deactivate()
-# ======================================================================
-# Editor menu
-# ======================================================================
 class Menu:
 	def __init__(self):
 		self.display_surface = pygame.display.get_surface()
@@ -133,13 +118,11 @@ class Menu:
 
 	def create_buttons(self):
 		
-		# menu area
 		size = 180
 		margin = 6
 		topleft = (WINDOW_WIDTH - size - margin,WINDOW_HEIGHT - size - margin)
 		self.rect = pygame.Rect(topleft,(size,size))
 
-		# button areas
 		generic_button_rect = pygame.Rect(self.rect.topleft, (self.rect.width / 2, self.rect.height / 2))
 		button_margin = 5
 		self.tile_button_rect = generic_button_rect.copy().inflate(-button_margin,-button_margin)
@@ -147,7 +130,6 @@ class Menu:
 		self.enemy_button_rect = generic_button_rect.move(self.rect.height / 2,self.rect.width / 2).inflate(-button_margin,-button_margin)
 		self.palm_button_rect = generic_button_rect.move(0,self.rect.width / 2).inflate(-button_margin,-button_margin)
 
-		# create the buttons
 		self.buttons = pygame.sprite.Group()
 		Button(self.tile_button_rect, self.buttons, self.menu_surfs['terrain'])
 		Button(self.coin_button_rect, self.buttons, self.menu_surfs['coin'])
@@ -157,10 +139,10 @@ class Menu:
 	def click(self, mouse_pos, mouse_button):
 		for sprite in self.buttons:
 			if sprite.rect.collidepoint(mouse_pos):
-				if mouse_button[1]: # middle mouse click
+				if mouse_button[1]:
 					if sprite.items['alt']:
 						sprite.main_active = not sprite.main_active 
-				if mouse_button[2]: # right click
+				if mouse_button[2]:
 					sprite.switch()
 				return sprite.get_id()
 
@@ -185,7 +167,6 @@ class Button(pygame.sprite.Sprite):
 		self.image = pygame.Surface(rect.size)
 		self.rect = rect
 
-		# items 
 		self.items = {'main': items, 'alt': items_alt}
 		self.index = 0
 		self.main_active = True
@@ -202,9 +183,6 @@ class Button(pygame.sprite.Sprite):
 		surf = self.items['main' if self.main_active else 'alt'][self.index][1]
 		rect = surf.get_rect(center = (self.rect.width / 2, self.rect.height / 2))
 		self.image.blit(surf, rect)
-# ======================================================================
-# Game sprites
-# ======================================================================
 class Generic(pygame.sprite.Sprite):
 	def __init__(self, pos, surf, group, z = LEVEL_LAYERS['main']):
 		super().__init__(group)
@@ -222,7 +200,6 @@ class Cloud(Generic):
 		super().__init__(pos, surf, group, LEVEL_LAYERS['clouds'])
 		self.left_limit = left_limit
 
-		# movement
 		self.pos = vector(self.rect.topleft)
 		self.speed = randint(20,30)
 
@@ -233,7 +210,6 @@ class Cloud(Generic):
 			self.kill()
 
 
-# simple animated objects
 class Animated(Generic):
 	def __init__(self, assets, pos, group, z = LEVEL_LAYERS['main']):
 		self.animation_frames = assets
@@ -267,7 +243,6 @@ class Coin(Animated):
 		self.coin_type = coin_type
 
 
-# enemies
 class Spikes(Generic):
 	def __init__(self, surf, pos, group):
 		super().__init__(pos, surf, group)
@@ -276,7 +251,6 @@ class Spikes(Generic):
 class Tooth(Generic):
 	def __init__(self, assets, pos, group, collision_sprites):
 
-		# general setup
 		self.animation_frames = assets
 		self.frame_index = 0
 		self.orientation = 'right'
@@ -285,14 +259,12 @@ class Tooth(Generic):
 		self.rect.bottom = self.rect.top + TILE_SIZE
 		self.mask = pygame.mask.from_surface(self.image)
 
-		# movement
 		self.direction = vector(choice((1,-1)),0)
 		self.orientation = 'left' if self.direction.x < 0 else 'right'
 		self.pos = vector(self.rect.topleft)
 		self.speed = 120
 		self.collision_sprites = collision_sprites
 
-		# destory tooth at the beginning if he is not on a floor
 		if not [sprite for sprite in collision_sprites if sprite.rect.collidepoint(self.rect.midbottom + vector(0,10))]:
 			self.kill()
 
@@ -309,16 +281,13 @@ class Tooth(Generic):
 		left_gap = self.rect.bottomleft + vector(-1,1)
 		left_block = self.rect.midleft + vector(-1,0)
 
-		if self.direction.x > 0: # moving right
-			# 1. no floor collision
+		if self.direction.x > 0:
 			floor_sprites = [sprite for sprite in self.collision_sprites if sprite.rect.collidepoint(right_gap)]
-			# 2. wall collision
 			wall_sprites = [sprite for sprite in self.collision_sprites if sprite.rect.collidepoint(right_block)]
 			if wall_sprites or not floor_sprites:
 				self.direction.x *= -1
 				self.orientation = 'left'
 
-		# exercise
 		if self.direction.x < 0:  
 			if not [sprite for sprite in self.collision_sprites if sprite.rect.collidepoint(left_gap)] \
 			or [sprite for sprite in self.collision_sprites if sprite.rect.collidepoint(left_block)]:
@@ -345,7 +314,6 @@ class Shell(Generic):
 		super().__init__(pos, self.animation_frames[self.status][self.frame_index], group)
 		self.rect.bottom = self.rect.top + TILE_SIZE
 
-		# pearl 
 		self.pearl_surf = pearl_surf
 		self.has_shot = False
 		self.attack_cooldown = Timer(2000)
@@ -383,21 +351,17 @@ class Pearl(Generic):
 		super().__init__(pos, surf, group)
 		self.mask = pygame.mask.from_surface(self.image)
 
-		# movement 
 		self.pos = vector(self.rect.topleft)
 		self.direction = direction
 		self.speed = 150
 
-		# self destruct 
 		self.timer = Timer(6000)
 		self.timer.activate()
 
 	def update(self, dt):
-		# movement 
 		self.pos.x += self.direction.x * self.speed * dt
 		self.rect.x = round(self.pos.x)
 
-		# timer 
 		self.timer.update()
 		if not self.timer.active:
 			self.kill()
@@ -405,7 +369,6 @@ class Pearl(Generic):
 class Player(Generic):
 	def __init__(self, pos, assets, group, collision_sprites, jump_sound):
 		
-		# animation
 		self.animation_frames = assets
 		self.frame_index = 0
 		self.status = 'idle'
@@ -414,21 +377,17 @@ class Player(Generic):
 		super().__init__(pos, surf, group)
 		self.mask = pygame.mask.from_surface(self.image)
 
-		# movement
 		self.direction = vector()
 		self.pos = vector(self.rect.center)
 		self.speed = 300
 		self.gravity = 4
 		self.on_floor = False
 
-		# collision
 		self.collision_sprites = collision_sprites
 		self.hitbox = self.rect.inflate(-50,0)
 
-		# timer 
 		self.invul_timer = Timer(200)
 
-		# sound
 		self.jump_sound = jump_sound
 		self.jump_sound.set_volume(0.2)
 
@@ -474,13 +433,11 @@ class Player(Generic):
 
 	def move(self, dt):
 		
-		# horizontal movement
 		self.pos.x += self.direction.x * self.speed * dt
 		self.hitbox.centerx = round(self.pos.x)
 		self.rect.centerx = self.hitbox.centerx
 		self.collision('horizontal')
 
-		# vertical movement
 		self.pos.y += self.direction.y * self.speed * dt
 		self.hitbox.centery = round(self.pos.y)
 		self.rect.centery = self.hitbox.centery
@@ -502,7 +459,7 @@ class Player(Generic):
 					self.hitbox.right = sprite.rect.left if self.direction.x > 0 else self.hitbox.right
 					self.hitbox.left = sprite.rect.right if self.direction.x < 0 else self.hitbox.left
 					self.rect.centerx, self.pos.x = self.hitbox.centerx, self.hitbox.centerx
-				else: # vertical
+				else:
 					self.hitbox.top = sprite.rect.bottom if self.direction.y < 0 else self.hitbox.top
 					self.hitbox.bottom = sprite.rect.top if self.direction.y > 0 else self.hitbox.bottom
 					self.rect.centery, self.pos.y = self.hitbox.centery, self.hitbox.centery
@@ -517,15 +474,11 @@ class Player(Generic):
 
 		self.get_status()
 		self.animate(dt)
-# ======================================================================
-# Playable level
-# ======================================================================
 class Level:
 	def __init__(self, grid, switch, asset_dict, audio):
 		self.display_surface = pygame.display.get_surface()
 		self.switch = switch
 
-		# groups 
 		self.all_sprites = CameraGroup()
 		self.coin_sprites = pygame.sprite.Group()
 		self.damage_sprites = pygame.sprite.Group()
@@ -534,21 +487,18 @@ class Level:
 
 		self.build_level(grid, asset_dict, audio['jump'])
 
-		# level limits
 		self.level_limits = {
 		'left': -WINDOW_WIDTH,
 		# a level with no ground tiles still needs a right edge
 		'right': sorted(list(grid['terrain'].keys()) or [(WINDOW_WIDTH, 0)], key = lambda pos: pos[0])[-1][0] + 500
 		}
 
-		# additional stuff
 		self.particle_surfs = asset_dict['particle']
 		self.cloud_surfs = asset_dict['clouds']
 		self.cloud_timer = pygame.USEREVENT + 2
 		pygame.time.set_timer(self.cloud_timer, 2000)
 		self.startup_clouds()
 
-		# sounds 
 		self.bg_music = audio['music']
 		self.bg_music.set_volume(0.4)
 		self.bg_music.play(loops = -1)
@@ -575,12 +525,10 @@ class Level:
 					case 1: 
 						self.horizon_y = pos[1]
 						self.all_sprites.horizon_y = pos[1]
-					# coins
 					case 4: Coin('gold', asset_dict['gold'], pos, [self.all_sprites, self.coin_sprites])
 					case 5: Coin('silver', asset_dict['silver'], pos, [self.all_sprites, self.coin_sprites])
 					case 6: Coin('diamond', asset_dict['diamond'], pos, [self.all_sprites, self.coin_sprites])
 
-					# enemies
 					case 7: Spikes(asset_dict['spikes'], pos, [self.all_sprites, self.damage_sprites])
 					case 8: 
 						Tooth(asset_dict['tooth'], pos, [self.all_sprites, self.damage_sprites], self.collision_sprites)
@@ -601,7 +549,6 @@ class Level:
 							pearl_surf = asset_dict['pearl'],
 							damage_sprites = self.damage_sprites)
 
-					# palm trees
 					case 11: 
 						Animated(asset_dict['palms']['small_fg'], pos, self.all_sprites)
 						Block(pos, (76,50), self.collision_sprites)
@@ -660,13 +607,11 @@ class Level:
 			Cloud((x,y), surf, self.all_sprites, self.level_limits['left'])
 
 	def run(self, dt):
-		# update
 		self.event_loop()
 		self.all_sprites.update(dt)
 		self.get_coins()
 		self.get_damage()
 
-		# drawing
 		self.display_surface.fill(SKY_COLOR)
 		self.all_sprites.custom_draw(self.player)
 
@@ -683,8 +628,6 @@ class CameraGroup(pygame.sprite.Group):
 			sea_rect = pygame.Rect(0,horizon_pos,WINDOW_WIDTH,WINDOW_HEIGHT - horizon_pos)
 			pygame.draw.rect(self.display_surface, SEA_COLOR, sea_rect)
 
-			# horizon line 
-			# 3 extra rectangles 
 			horizon_rect1 = pygame.Rect(0,horizon_pos - 10,WINDOW_WIDTH,10)
 			horizon_rect2 = pygame.Rect(0,horizon_pos - 16,WINDOW_WIDTH,4)
 			horizon_rect3 = pygame.Rect(0,horizon_pos - 20,WINDOW_WIDTH,2)
@@ -713,53 +656,41 @@ class CameraGroup(pygame.sprite.Group):
 					offset_rect = sprite.rect.copy()
 					offset_rect.center -= self.offset
 					self.display_surface.blit(sprite.image, offset_rect)
-# ======================================================================
-# Level editor
-# ======================================================================
 class Editor:
 	def __init__(self, land_tiles, switch):
 		
-		# main setup 
 		self.display_surface = pygame.display.get_surface()
 		self.canvas_data = {}
 		self.switch = switch
 
-		# imports 
 		self.land_tiles = land_tiles
 		self.imports()
 
-		# clouds
 		self.current_clouds = []
 		self.cloud_surf = import_folder('../graphics/clouds')
 		self.cloud_timer = pygame.USEREVENT + 1
 		pygame.time.set_timer(self.cloud_timer, 2000)
 		self.startup_clouds()
 
-		# navigation
 		self.origin = vector()
 		self.pan_active = False
 		self.pan_offset = vector()
 
-		# support lines 
 		self.support_line_surf = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
 		self.support_line_surf.set_colorkey('green')
 		self.support_line_surf.set_alpha(30)
 
-		# selection
 		self.selection_index = 2
 		self.last_selected_cell = None
 
-		# menu 
 		self.menu = Menu()
 
-		# objects
 		self.canvas_objects = pygame.sprite.Group()
 		self.foreground = pygame.sprite.Group()
 		self.background = pygame.sprite.Group()
 		self.object_drag_active = False
 		self.object_timer = Timer(400)
 
-		# Player
 		CanvasObject(
 			pos = (200, WINDOW_HEIGHT / 2), 
 			frames = self.animations[0]['frames'],
@@ -767,7 +698,6 @@ class Editor:
 			origin = self.origin, 
 			group = [self.canvas_objects, self.foreground])
 
-		# sky
 		self.sky_handle = CanvasObject(
 			pos = (WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2),
 			frames = [self.sky_handle_surf],
@@ -775,12 +705,10 @@ class Editor:
 			origin = self.origin,
 			group = [self.canvas_objects, self.background])
 
-		# music
 		self.editor_music = pygame.mixer.Sound('../audio/Explorer.ogg')
 		self.editor_music.set_volume(0.4)
 		self.editor_music.play(loops = -1)
 
-	# support
 	def get_current_cell(self, obj = None):
 		distance_to_origin = vector(mouse_pos()) - self.origin if not obj else vector(obj.distance_to_origin) - self.origin
 
@@ -798,14 +726,12 @@ class Editor:
 
 	def check_neighbors(self, cell_pos):
 
-		# create a local cluster
 		cluster_size = 3
 		local_cluster = [
 			(cell_pos[0] + col - int(cluster_size / 2), cell_pos[1] + row - int(cluster_size / 2)) 
 			for col in range(cluster_size) 
 			for row in range(cluster_size)]
 
-		# check neighbors
 		for cell in local_cluster:
 			if cell in self.canvas_data:
 				self.canvas_data[cell].terrain_neighbors = []
@@ -814,11 +740,9 @@ class Editor:
 					neighbor_cell = (cell[0] + side[0],cell[1] + side[1])
 
 					if neighbor_cell in self.canvas_data:
-					# water top neighbor
 						if self.canvas_data[neighbor_cell].has_water and self.canvas_data[cell].has_water and name == 'A':
 							self.canvas_data[cell].water_on_top = True
 
-					# terrain neighbors
 						if self.canvas_data[neighbor_cell].has_terrain:
 							self.canvas_data[cell].terrain_neighbors.append(name)
 
@@ -826,7 +750,6 @@ class Editor:
 		self.water_bottom = load('../graphics/terrain/water/water_bottom.png').convert_alpha()
 		self.sky_handle_surf = load('../graphics/cursors/handle.png').convert_alpha()
 
-		# animations
 		self.animations = {}
 		for key, value in EDITOR_DATA.items():
 			if value['graphics']:
@@ -837,7 +760,6 @@ class Editor:
 					'length': len(graphics)
 				}
 
-		# preview
 		self.preview_surfs = {key: load(value['preview']) for key, value in EDITOR_DATA.items() if value['preview']}
 
 	def animation_update(self, dt):
@@ -853,7 +775,6 @@ class Editor:
 
 	def create_grid(self):
 		
-		# add objects to the tiles
 
 		for tile in self.canvas_data.values():
 			tile.objects = []
@@ -862,12 +783,11 @@ class Editor:
 			current_cell = self.get_current_cell(obj)
 			offset = vector(obj.distance_to_origin) - (vector(current_cell) * TILE_SIZE)
 
-			if current_cell in self.canvas_data: # tile exists already
+			if current_cell in self.canvas_data:
 				self.canvas_data[current_cell].add_id(obj.tile_id, offset)
-			else: # no tile exists yet 
+			else:
 				self.canvas_data[current_cell] = CanvasTile(obj.tile_id, offset)
 
-		# create an empty grid
 		layers = {
 			'water': {},
 			'bg palms': {},
@@ -877,11 +797,9 @@ class Editor:
 			'fg objects': {},
 		}
 
-		# grid offset 
 		left = sorted(self.canvas_data.keys(), key = lambda tile: tile[0])[0][0]
 		top = sorted(self.canvas_data.keys(), key = lambda tile: tile[1])[0][1]
 
-		# fill the grid
 		for tile_pos, tile in self.canvas_data.items():
 			row_adjusted = tile_pos[1] - top
 			col_adjusted = tile_pos[0] - left
@@ -900,17 +818,16 @@ class Editor:
 			if tile.enemy:
 				layers['enemies'][x,y] = tile.enemy
 
-			if tile.objects: # (obj, offset)
+			if tile.objects:
 				for obj, offset in tile.objects:
-					if obj in [key for key, value in EDITOR_DATA.items() if value['style'] == 'palm_bg']: # bg palm
+					if obj in [key for key, value in EDITOR_DATA.items() if value['style'] == 'palm_bg']:
 						layers['bg palms'][(int(x + offset.x), int(y + offset.y))] = obj
-					else: # fg objects
+					else:
 						layers['fg objects'][(int(x + offset.x), int(y + offset.y))] = obj
 
 		return layers
 
 
-	# input
 	def event_loop(self):
 		for event in pygame.event.get():
 			if event.type == pygame.QUIT:
@@ -933,7 +850,6 @@ class Editor:
 
 	def pan_input(self, event): 
 
-		# middle mouse button pressed / released 
 		if event.type == pygame.MOUSEBUTTONDOWN and mouse_buttons()[1]:
 			self.pan_active = True
 			self.pan_offset = vector(mouse_pos()) - self.origin
@@ -941,7 +857,6 @@ class Editor:
 		if not mouse_buttons()[1]:
 			self.pan_active = False
 
-		# mouse wheel 
 		if event.type == pygame.MOUSEWHEEL:
 			if pygame.key.get_pressed()[pygame.K_LCTRL]:
 				self.origin.y -= event.y * 50
@@ -950,7 +865,6 @@ class Editor:
 			for sprite in self.canvas_objects:
 				sprite.pan_pos(self.origin)
 
-		# panning update
 		if self.pan_active:
 			self.origin = vector(mouse_pos()) - self.pan_offset
 
@@ -984,7 +898,7 @@ class Editor:
 			
 					self.check_neighbors(current_cell)
 					self.last_selected_cell = current_cell
-			else: # object
+			else:
 				if not self.object_timer.active:
 					groups = [self.canvas_objects, self.background] if EDITOR_DATA[self.selection_index]['style'] == 'palm_bg' else [self.canvas_objects, self.foreground]
 					CanvasObject(
@@ -998,13 +912,11 @@ class Editor:
 	def canvas_remove(self):
 		if mouse_buttons()[2] and not self.menu.rect.collidepoint(mouse_pos()):
 
-			# delete object
 			selected_object = self.mouse_on_object()
 			if selected_object:
 				if EDITOR_DATA[selected_object.tile_id]['style'] not in ('player', 'sky'):
 					selected_object.kill()
 
-			# delete tiles
 			if self.canvas_data:
 				current_cell = self.get_current_cell()
 				if current_cell in self.canvas_data:
@@ -1028,7 +940,6 @@ class Editor:
 					self.object_drag_active = False
 
 
-	# drawing 
 	def draw_tile_lines(self):
 		cols = WINDOW_WIDTH // TILE_SIZE
 		rows = WINDOW_HEIGHT// TILE_SIZE
@@ -1054,7 +965,6 @@ class Editor:
 		for cell_pos, tile in self.canvas_data.items():
 			pos = self.origin + vector(cell_pos) * TILE_SIZE
 
-			# water
 			if tile.has_water:
 				if tile.water_on_top:
 					self.display_surface.blit(self.water_bottom, pos)
@@ -1069,7 +979,6 @@ class Editor:
 				terrain_style = terrain_string if terrain_string in self.land_tiles else 'X'
 				self.display_surface.blit(self.land_tiles[terrain_style], pos)
 
-			# coins
 			if tile.coin:
 				frames = self.animations[tile.coin]['frames']
 				index = int(self.animations[tile.coin]['frame index'])
@@ -1077,7 +986,6 @@ class Editor:
 				rect = surf.get_rect(center = (pos[0] + TILE_SIZE // 2,pos[1]+ TILE_SIZE // 2))
 				self.display_surface.blit(surf, rect)
 
-			# enemies
 			if tile.enemy:
 				frames = self.animations[tile.enemy]['frames']
 				index = int(self.animations[tile.enemy]['frame index'])
@@ -1095,13 +1003,9 @@ class Editor:
 				width = 3
 				size = 15
 
-				# topleft
 				pygame.draw.lines(self.display_surface, color, False, ((rect.left,rect.top + size), rect.topleft, (rect.left + size,rect.top)), width)
-				#topright
 				pygame.draw.lines(self.display_surface, color, False, ((rect.right - size,rect.top), rect.topright, (rect.right,rect.top + size)), width)
-				# bottomright
 				pygame.draw.lines(self.display_surface, color, False, ((rect.right - size, rect.bottom), rect.bottomright, (rect.right,rect.bottom - size)), width)
-				# bottomleft
 				pygame.draw.lines(self.display_surface, color, False, ((rect.left,rect.bottom - size), rect.bottomleft, (rect.left + size,rect.bottom)), width)
 				
 			else:
@@ -1109,11 +1013,9 @@ class Editor:
 				surf = self.preview_surfs[self.selection_index].copy()
 				surf.set_alpha(200)
 				
-				# tile 
 				if type_dict[self.selection_index] == 'tile':
 					current_cell = self.get_current_cell()
 					rect = surf.get_rect(topleft = self.origin + vector(current_cell) * TILE_SIZE)
-				# object 
 				else:
 					rect = surf.get_rect(center = mouse_pos())
 				self.display_surface.blit(surf, rect)
@@ -1122,7 +1024,6 @@ class Editor:
 		self.display_surface.fill(SKY_COLOR)
 		y = self.sky_handle.rect.centery
 
-		# horizon lines
 		if y > 0:	
 			horizon_rect1 = pygame.Rect(0,y - 10,WINDOW_WIDTH,10)
 			horizon_rect2 = pygame.Rect(0,y - 16,WINDOW_WIDTH,4)
@@ -1133,7 +1034,6 @@ class Editor:
 
 			self.display_clouds(dt, y)
 
-		# sea 
 		if 0 < y < WINDOW_HEIGHT:
 			sea_rect = pygame.Rect(0,y,WINDOW_WIDTH,WINDOW_HEIGHT)
 			pygame.draw.rect(self.display_surface, SEA_COLOR, sea_rect)
@@ -1142,7 +1042,7 @@ class Editor:
 			self.display_surface.fill(SEA_COLOR)
 
 	def display_clouds(self, dt, horizon_y):
-		for cloud in self.current_clouds: # [{surf, pos, speed}]
+		for cloud in self.current_clouds:
 			cloud['pos'][0] -= cloud['speed'] * dt
 			x = cloud['pos'][0]
 			y = horizon_y - cloud['pos'][1]
@@ -1156,7 +1056,6 @@ class Editor:
 			pos = [WINDOW_WIDTH + randint(50,100),randint(0,WINDOW_HEIGHT)]
 			self.current_clouds.append({'surf': surf, 'pos': pos, 'speed': randint(20,50)})
 
-			# remove clouds
 			self.current_clouds = [cloud for cloud in self.current_clouds if cloud['pos'][0] > -400]
 
 	def startup_clouds(self):
@@ -1166,16 +1065,13 @@ class Editor:
 			self.current_clouds.append({'surf': surf, 'pos': pos, 'speed': randint(20,50)})
 
 
-	# update
 	def run(self, dt):
 		self.event_loop()
 
-		# updating
 		self.animation_update(dt)
 		self.canvas_objects.update(dt)
 		self.object_timer.update()
 
-		# drawing
 		self.display_surface.fill('gray')
 		self.display_sky(dt)
 		self.draw_level()
@@ -1186,21 +1082,16 @@ class Editor:
 class CanvasTile:
 	def __init__(self, tile_id, offset = vector()):
 
-		# terrain
 		self.has_terrain = False
 		self.terrain_neighbors = []
 
-		# water
 		self.has_water = False
 		self.water_on_top = False
 
-		# coin
 		self.coin = None
 
-		# enemy
 		self.enemy = None
 
-		# objects
 		self.objects = []
 
 		self.add_id(tile_id, offset = offset)
@@ -1213,7 +1104,7 @@ class CanvasTile:
 			case 'water': self.has_water = True
 			case 'coin': self.coin = tile_id
 			case 'enemy': self.enemy = tile_id
-			case _: # objects
+			case _:
 				if (tile_id, offset) not in self.objects:
 					self.objects.append((tile_id, offset))
 
@@ -1241,14 +1132,12 @@ class CanvasObject(pygame.sprite.Sprite):
 		super().__init__(group)
 		self.tile_id = tile_id
 
-		# animation
 		self.frames = frames
 		self.frame_index = 0
 
 		self.image = self.frames[self.frame_index]
 		self.rect = self.image.get_rect(center = pos)
 
-		# movement
 		self.distance_to_origin = vector(self.rect.topleft) - origin
 		self.selected = False
 		self.mouse_offset = vector()
@@ -1277,9 +1166,6 @@ class CanvasObject(pygame.sprite.Sprite):
 	def update(self, dt):
 		self.animate(dt)
 		self.drag()
-# ======================================================================
-# Main and transition
-# ======================================================================
 class Main:
 	def __init__(self):
 		pygame.init()
@@ -1291,46 +1177,37 @@ class Main:
 		self.transition = Transition(self.toggle)
 		self.editor = Editor(self.land_tiles, self.switch)
 
-		# extra controls
 		self.paused = False
 		self.show_fps = False
 		self.fullscreen = False
 		self.keys_prev = pygame.key.get_pressed()
 		self.font = pygame.font.Font(None, 32)
 
-		# cursor 
 		surf = load('../graphics/cursors/mouse.png').convert_alpha()
 		cursor = pygame.cursors.Cursor((0,0), surf)
 		pygame.mouse.set_cursor(cursor)
 
 	def imports(self):
-		# terrain
 		self.land_tiles = import_folder_dict('../graphics/terrain/land')
 		self.water_bottom = load('../graphics/terrain/water/water_bottom.png').convert_alpha()
 		self.water_top_animation = import_folder('../graphics/terrain/water/animation')
 
-		# coins
 		self.gold = import_folder('../graphics/items/gold')
 		self.silver = import_folder('../graphics/items/silver')
 		self.diamond = import_folder('../graphics/items/diamond')
 		self.particle = import_folder('../graphics/items/particle')
 
-		# palm trees
 		self.palms = {folder: import_folder(f'../graphics/terrain/palm/{folder}') for folder in list(walk('../graphics/terrain/palm'))[0][1]}
 
-		# enemies
 		self.spikes = load('../graphics/enemies/spikes/spikes.png').convert_alpha()
 		self.tooth = {folder: import_folder(f'../graphics/enemies/tooth/{folder}') for folder in list(walk('../graphics/enemies/tooth'))[0][1]}
 		self.shell = {folder: import_folder(f'../graphics/enemies/shell_left/{folder}') for folder in list(walk('../graphics/enemies/shell_left/'))[0][1]}
 		self.pearl = load('../graphics/enemies/pearl/pearl.png').convert_alpha()
 
-		# player
 		self.player_graphics = {folder: import_folder(f'../graphics/player/{folder}') for folder in list(walk('../graphics/player/'))[0][1]}
 
-		# clouds
 		self.clouds = import_folder('../graphics/clouds')
 
-		# sounds
 		self.level_sounds = {
 			'coin': pygame.mixer.Sound('../audio/coin.wav'),
 			'hit': pygame.mixer.Sound('../audio/hit.wav'),
@@ -1380,7 +1257,6 @@ class Main:
 		flags = pygame.FULLSCREEN if self.fullscreen else 0
 		self.display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT), flags)
 
-		# editor, menu and level keep their own screen reference
 		self.transition.display_surface = self.display_surface
 		self.editor.display_surface = self.display_surface
 		self.editor.menu.display_surface = self.display_surface
@@ -1406,7 +1282,6 @@ class Main:
 			self.extra_keys()
 
 			if self.paused:
-				# keep the window responsive while the game is frozen
 				for event in pygame.event.get():
 					if event.type == pygame.QUIT:
 						pygame.quit()

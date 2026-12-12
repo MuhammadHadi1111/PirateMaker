@@ -9,29 +9,23 @@ from menu import Menu
 class Editor:
 	def __init__(self):
 		
-		# main setup 
 		self.display_surface = pygame.display.get_surface()
 		self.canvas_data = {}
 
-		# navigation
 		self.origin = vector()
 		self.pan_active = False
 		self.pan_offset = vector()
 
-		# support lines 
 		self.support_line_surf = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
 		self.support_line_surf.set_colorkey('green')
 		self.support_line_surf.set_alpha(30)
 
-		# selection
 		self.selection_index = 2
 		self.last_selected_cell = None
 
-		# menu 
 		self.menu = Menu()
 
 
-	# support
 	def get_current_cell(self):
 		distance_to_origin = vector(mouse_pos()) - self.origin
 
@@ -48,7 +42,6 @@ class Editor:
 		return col, row
 
 
-	# input
 	def event_loop(self):
 		for event in pygame.event.get():
 			if event.type == pygame.QUIT:
@@ -61,7 +54,6 @@ class Editor:
 
 	def pan_input(self, event):
 
-		# middle mouse button pressed / released 
 		if event.type == pygame.MOUSEBUTTONDOWN and mouse_buttons()[1]:
 			self.pan_active = True
 			self.pan_offset = vector(mouse_pos()) - self.origin
@@ -69,7 +61,6 @@ class Editor:
 		if not mouse_buttons()[1]:
 			self.pan_active = False
 
-		# mouse wheel 
 		if event.type == pygame.MOUSEWHEEL:
 			if pygame.key.get_pressed()[pygame.K_LCTRL]:
 				self.origin.y -= event.y * 50
@@ -77,7 +68,6 @@ class Editor:
 				self.origin.x -= event.y * 50
 
 
-		# panning update
 		if self.pan_active:
 			self.origin = vector(mouse_pos()) - self.pan_offset
 
@@ -106,7 +96,6 @@ class Editor:
 		
 				self.last_selected_cell = current_cell
 
-	# drawing 
 	def draw_tile_lines(self):
 		cols = WINDOW_WIDTH // TILE_SIZE
 		rows = WINDOW_HEIGHT// TILE_SIZE
@@ -128,11 +117,9 @@ class Editor:
 		self.display_surface.blit(self.support_line_surf,(0,0))
 
 
-	# update
 	def run(self, dt):
 		self.event_loop()
 
-		# drawing
 		self.display_surface.fill('gray')
 		self.draw_tile_lines()
 		pygame.draw.circle(self.display_surface, 'red', self.origin, 10)
@@ -141,21 +128,16 @@ class Editor:
 class CanvasTile:
 	def __init__(self, tile_id):
 
-		# terrain
 		self.has_terrain = False
 		self.terrain_neighbors = []
 
-		# water
 		self.has_water = False
 		self.water_on_top = False
 
-		# coin
 		self.coin = None
 
-		# enemy
 		self.enemy = None
 
-		# objects
 		self.objects = []
 
 		self.add_id(tile_id)

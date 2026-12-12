@@ -19,18 +19,15 @@ class Main:
 		self.transition = Transition(self.toggle)
 		self.editor = Editor(self.land_tiles, self.switch)
 
-		# cursor 
 		surf = load('../../graphics/cursors/mouse.png').convert_alpha()
 		cursor = pygame.cursors.Cursor((0,0), surf)
 		pygame.mouse.set_cursor(cursor)
 
 	def imports(self):
-		# terrain
 		self.land_tiles = import_folder_dict('../../graphics/terrain/land')
 		self.water_bottom = load('../../graphics/terrain/water/water_bottom.png').convert_alpha()
 		self.water_top_animation = import_folder('../../graphics/terrain/water/animation')
 
-		# coins
 		self.gold = import_folder('../../graphics/items/gold')
 		self.silver = import_folder('../../graphics/items/silver')
 		self.diamond = import_folder('../../graphics/items/diamond')

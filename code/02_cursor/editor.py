@@ -6,21 +6,17 @@ from settings import *
 
 class Editor:
 	def __init__(self):
-		# main setup 
 		self.display_surface = pygame.display.get_surface()
 
-		# navigation
 		self.origin = vector()
 		self.pan_active = False
 		self.pan_offset = vector()
 
-		# support lines 
 		self.support_line_surf = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
 		self.support_line_surf.set_colorkey('green')
 		self.support_line_surf.set_alpha(30)
 
 
-	# input
 	def event_loop(self):
 		for event in pygame.event.get():
 			if event.type == pygame.QUIT:
@@ -30,7 +26,6 @@ class Editor:
 
 	def pan_input(self, event):
 
-		# middle mouse button pressed / released 
 		if event.type == pygame.MOUSEBUTTONDOWN and mouse_buttons()[1]:
 			self.pan_active = True
 			self.pan_offset = vector(mouse_pos()) - self.origin
@@ -38,7 +33,6 @@ class Editor:
 		if not mouse_buttons()[1]:
 			self.pan_active = False
 
-		# mouse wheel 
 		if event.type == pygame.MOUSEWHEEL:
 			if pygame.key.get_pressed()[pygame.K_LCTRL]:
 				self.origin.y -= event.y * 50
@@ -46,11 +40,9 @@ class Editor:
 				self.origin.x -= event.y * 50
 
 
-		# panning update
 		if self.pan_active:
 			self.origin = vector(mouse_pos()) - self.pan_offset
 
-	# drawing 
 	def draw_tile_lines(self):
 		cols = WINDOW_WIDTH // TILE_SIZE
 		rows = WINDOW_HEIGHT// TILE_SIZE
@@ -74,7 +66,6 @@ class Editor:
 	def run(self, dt):
 		self.event_loop()
 
-		# drawing
 		self.display_surface.fill('white')
 		self.draw_tile_lines()
 		pygame.draw.circle(self.display_surface, 'red', self.origin, 10)

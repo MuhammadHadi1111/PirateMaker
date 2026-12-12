@@ -17,7 +17,6 @@ class Block(Generic):
 		super().__init__(pos, surf, group)
 
 
-# simple animated objects
 class Animated(Generic):
 	def __init__(self, assets, pos, group, z = LEVEL_LAYERS['main']):
 		self.animation_frames = assets
@@ -51,7 +50,6 @@ class Coin(Animated):
 		self.coin_type = coin_type
 
 
-# enemies
 class Spikes(Generic):
 	def __init__(self, surf, pos, group):
 		super().__init__(pos, surf, group)
@@ -79,7 +77,6 @@ class Shell(Generic):
 		super().__init__(pos, self.animation_frames[self.status][self.frame_index], group)
 		self.rect.bottom = self.rect.top + TILE_SIZE
 
-		# pearl 
 		self.pearl_surf = pearl_surf
 		self.has_shot = False
 		self.attack_cooldown = Timer(2000)
@@ -116,21 +113,17 @@ class Pearl(Generic):
 	def __init__(self, pos, direction, surf, group):
 		super().__init__(pos, surf, group)
 
-		# movement 
 		self.pos = vector(self.rect.topleft)
 		self.direction = direction
 		self.speed = 150
 
-		# self destruct 
 		self.timer = Timer(6000)
 		self.timer.activate()
 
 	def update(self, dt):
-		# movement 
 		self.pos.x += self.direction.x * self.speed * dt
 		self.rect.x = round(self.pos.x)
 
-		# timer 
 		self.timer.update()
 		if not self.timer.active:
 			self.kill()
@@ -138,7 +131,6 @@ class Pearl(Generic):
 class Player(Generic):
 	def __init__(self, pos, assets, group, collision_sprites):
 		
-		# animation
 		self.animation_frames = assets
 		self.frame_index = 0
 		self.status = 'idle'
@@ -146,14 +138,12 @@ class Player(Generic):
 		surf = self.animation_frames[f'{self.status}_{self.orientation}'][self.frame_index]
 		super().__init__(pos, surf, group)
 
-		# movement
 		self.direction = vector()
 		self.pos = vector(self.rect.center)
 		self.speed = 300
 		self.gravity = 4
 		self.on_floor = False
 
-		# collision
 		self.collision_sprites = collision_sprites
 		self.hitbox = self.rect.inflate(-50,0)
 
@@ -187,13 +177,11 @@ class Player(Generic):
 
 	def move(self, dt):
 		
-		# horizontal movement
 		self.pos.x += self.direction.x * self.speed * dt
 		self.hitbox.centerx = round(self.pos.x)
 		self.rect.centerx = self.hitbox.centerx
 		self.collision('horizontal')
 
-		# vertical movement
 		self.pos.y += self.direction.y * self.speed * dt
 		self.hitbox.centery = round(self.pos.y)
 		self.rect.centery = self.hitbox.centery
@@ -215,7 +203,7 @@ class Player(Generic):
 					self.hitbox.right = sprite.rect.left if self.direction.x > 0 else self.hitbox.right
 					self.hitbox.left = sprite.rect.right if self.direction.x < 0 else self.hitbox.left
 					self.rect.centerx, self.pos.x = self.hitbox.centerx, self.hitbox.centerx
-				else: # vertical
+				else:
 					self.hitbox.top = sprite.rect.bottom if self.direction.y < 0 else self.hitbox.top
 					self.hitbox.bottom = sprite.rect.top if self.direction.y > 0 else self.hitbox.bottom
 					self.rect.centery, self.pos.y = self.hitbox.centery, self.hitbox.centery

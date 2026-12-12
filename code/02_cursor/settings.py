@@ -1,10 +1,8 @@
-# general setup
 TILE_SIZE = 64
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
 ANIMATION_SPEED = 8
 
-# editor graphics 
 EDITOR_DATA = {
 	0: {'style': 'player', 'type': 'object', 'menu': None, 'menu_surf': None, 'preview': None, 'graphics': '../../graphics/player/idle_right'},
 	1: {'style': 'sky',    'type': 'object', 'menu': None, 'menu_surf': None, 'preview': None, 'graphics': None},
@@ -51,7 +49,6 @@ LEVEL_LAYERS = {
 	'main': 5
 }
 
-# colors 
 SKY_COLOR = '#ddc6a1'
 SEA_COLOR = '#92a9ce'
 HORIZON_COLOR = '#f5f1de'

@@ -13,7 +13,6 @@ class Level:
 		self.display_surface = pygame.display.get_surface()
 		self.switch = switch
 
-		# groups 
 		self.all_sprites = CameraGroup()
 		self.coin_sprites = pygame.sprite.Group()
 		self.damage_sprites = pygame.sprite.Group()
@@ -22,14 +21,12 @@ class Level:
 
 		self.build_level(grid, asset_dict)
 
-		# level limits
 		self.level_limits = {
 		'left': -WINDOW_WIDTH,
 		# a level with no ground tiles still needs a right edge
 		'right': sorted(list(grid['terrain'].keys()) or [(WINDOW_WIDTH, 0)], key = lambda pos: pos[0])[-1][0] + 500
 		}
 
-		# additional stuff
 		self.particle_surfs = asset_dict['particle']
 		self.cloud_surfs = asset_dict['clouds']
 		self.cloud_timer = pygame.USEREVENT + 2
@@ -52,12 +49,10 @@ class Level:
 					case 1: 
 						self.horizon_y = pos[1]
 						self.all_sprites.horizon_y = pos[1]
-					# coins
 					case 4: Coin('gold', asset_dict['gold'], pos, [self.all_sprites, self.coin_sprites])
 					case 5: Coin('silver', asset_dict['silver'], pos, [self.all_sprites, self.coin_sprites])
 					case 6: Coin('diamond', asset_dict['diamond'], pos, [self.all_sprites, self.coin_sprites])
 
-					# enemies
 					case 7: Spikes(asset_dict['spikes'], pos, [self.all_sprites, self.damage_sprites])
 					case 8: 
 						Tooth(asset_dict['tooth'], pos, [self.all_sprites, self.damage_sprites], self.collision_sprites)
@@ -78,7 +73,6 @@ class Level:
 							pearl_surf = asset_dict['pearl'],
 							damage_sprites = self.damage_sprites)
 
-					# palm trees
 					case 11: 
 						Animated(asset_dict['palms']['small_fg'], pos, self.all_sprites)
 						Block(pos, (76,50), self.collision_sprites)
@@ -134,13 +128,11 @@ class Level:
 			Cloud((x,y), surf, self.all_sprites, self.level_limits['left'])
 
 	def run(self, dt):
-		# update
 		self.event_loop()
 		self.all_sprites.update(dt)
 		self.get_coins()
 		self.get_damage()
 
-		# drawing
 		self.display_surface.fill(SKY_COLOR)
 		self.all_sprites.custom_draw(self.player)
 
@@ -157,8 +149,6 @@ class CameraGroup(pygame.sprite.Group):
 			sea_rect = pygame.Rect(0,horizon_pos,WINDOW_WIDTH,WINDOW_HEIGHT - horizon_pos)
 			pygame.draw.rect(self.display_surface, SEA_COLOR, sea_rect)
 
-			# horizon line 
-			# 3 extra rectangles 
 			horizon_rect1 = pygame.Rect(0,horizon_pos - 10,WINDOW_WIDTH,10)
 			horizon_rect2 = pygame.Rect(0,horizon_pos - 16,WINDOW_WIDTH,4)
 			horizon_rect3 = pygame.Rect(0,horizon_pos - 20,WINDOW_WIDTH,2)
