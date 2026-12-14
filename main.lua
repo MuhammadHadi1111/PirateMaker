@@ -2,9 +2,9 @@
 -- Run this from the project folder:
 --     love .
 
-function love.load()
-	love.graphics.setDefaultFilter("nearest", "nearest")
-	-- The game files are in the code folder.
-	love.filesystem.setRequirePath("code/?.lua;" .. love.filesystem.getRequirePath())
-	require("game")
-end
+-- The game files are in the code folder.
+love.filesystem.setRequirePath("code/?.lua;" .. love.filesystem.getRequirePath())
+
+-- game.lua makes the window and sets its own love.load, love.update and
+-- love.draw. LÖVE reads this file first, so it uses those functions.
+require("game")
