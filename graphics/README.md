@@ -1,14 +1,14 @@
 # Level Loom - the graphics folder
 
 This folder holds every image. All images are PNG files with a transparent background.
-The code loads a whole folder with `import_folder` (a list) or `import_folder_dict` (a dict by file name), or one file with `pygame.image.load`.
-From a step folder the paths start with `../../graphics`; from `levelloom.py` they start with `../graphics`.
+The code loads a whole folder with `support.import_folder` (a list) or `support.import_folder_dict` (a table by file name), or one file with `support.load_image`.
+The paths start at the project folder, so every one starts with `graphics/`, for example `graphics/menu/land.png`.
 
 The artwork is from Pixelfrog: https://pixelfrog-assets.itch.io/treasure-hunters (CC0).
 
 ## `cursors/`
 
-- `mouse.png` - the custom mouse pointer, set once in `main.py`.
+- `mouse.png` - the custom mouse pointer, set once in `code/game.lua`.
 - `handle.png` - the round handle you drag to move the sky line in the editor.
 
 ## `clouds/`
@@ -19,7 +19,7 @@ The artwork is from Pixelfrog: https://pixelfrog-assets.itch.io/treasure-hunters
 
 - `terrain/water/water_bottom.png` - the deep water block, used under the animated surface.
 - `terrain/water/animation/0.png`, `1.png`, `2.png` - the 3 frames of the moving water surface.
-- `terrain/land/` - 232 images for the ground. Each file name is a set of letters from `A` to `H`. Each letter is one side that touches another land tile:
+- `terrain/land/` - the images for the ground. Each file name is a set of letters from `A` to `H`. Each letter is one side that touches another land tile:
   - `A` = above, `B` = above right, `C` = right, `D` = below right, `E` = below, `F` = below left, `G` = left, `H` = above left.
   - For example `AFG.png` is land with land above, below left and left; it draws a corner that fits there.
   - If a name has no matching file, the editor uses `X.png`, the plain block.
@@ -44,7 +44,7 @@ The artwork is from Pixelfrog: https://pixelfrog-assets.itch.io/treasure-hunters
 - `enemies/shell_left/` and `enemies/shell_right/` - the shell enemy that shoots pearls:
   - `idle/` - 1 frame.
   - `attack/` - 5 frames; the pearl leaves the shell at the third frame.
-  - The `right` set is the mirrored copy, made with `pygame.transform.flip` in the code, so the shell can face both ways.
+  - The `right` set is the mirrored copy, so the shell can face both ways.
 - `enemies/pearl/pearl.png` - the pearl projectile the shell shoots.
 
 ## `player/`
@@ -60,8 +60,8 @@ The code picks `status_orientation`, for example `run_left`, so the player alway
 ## `menu/`
 
 17 button icons, one per editor item: `land.png`, `water.png`, `gold.png`, `silver.png`, `diamond.png`, `spikes.png`, `tooth.png`, `shell_left.png`, `shell_right.png`, `small_fg.png`, `large_fg.png`, `left_fg.png`, `right_fg.png`, `small_bg.png`, `large_bg.png`, `left_bg.png`, `right_bg.png`.
-`settings.py` points each item at its icon with `menu_surf`.
+`settings.lua` points each item at its icon with `menu_surf`.
 
 ## `preview/`
 
-The same 17 pictures, made see-through in the code. They follow the mouse and show where the selected item will go. `settings.py` points each item at its picture with `preview`.
+The same 17 pictures, made see-through in the code. They follow the mouse and show where the selected item will go. `settings.lua` points each item at its picture with `preview`.
