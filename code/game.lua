@@ -1,281 +1,370 @@
--- The program start: the window, the assets, the scene switch and the round wipe.
+-- PirateMaker entry point: imports, save loading, scene switching with
+-- transitions, global keys and the LÖVE callbacks.
 
 local settings = require("settings")
-local support = require("support")
-local Editor = require("editor")
-local Level = require("level")
+local UI = require("core.ui")
+local Input = require("core.input")
+local Audio = require("core.audio")
+local Save = require("core.save")
+local Effects = require("core.effects")
+local Assets = require("core.assets")
+local Achievements = require("core.achievements")
+local Skins = require("core.skins")
+local LevelData = require("core.leveldata")
+local Worlds = require("core.worlds")
 
-local WIDTH = settings.WINDOW_WIDTH
-local HEIGHT = settings.WINDOW_HEIGHT
+local W, H = settings.WINDOW_WIDTH, settings.WINDOW_HEIGHT
 
-local Transition = {}
-Transition.__index = Transition
+local SCENES = {
+	title = "scenes.title",
+	saveslots = "scenes.saveslots",
+	worldmap = "scenes.worldmap",
+	levelselect = "scenes.levelselect",
+	play = "scenes.play",
+	tutorial = "scenes.tutorial",
+	bossrush = "scenes.bossrush",
+	guide = "scenes.guide",
+	options = "scenes.options",
+	jukebox = "scenes.jukebox",
+	controls = "scenes.controls",
+	achievements = "scenes.achievements",
+	stats = "scenes.stats",
+	leaderboard = "scenes.leaderboard",
+	costumes = "scenes.costumes",
+	credits = "scenes.credits",
+	custom = "scenes.custom",
+	editor = "editor",
+}
 
-function Transition.new(toggle)
-	local self = setmetatable({}, Transition)
-	self.toggle = toggle
-	self.active = false
-	self.border_width = 0
-	self.direction = 1
-	self.center = {x = WIDTH / 2, y = HEIGHT / 2}
-	self.radius = math.sqrt((WIDTH / 2) ^ 2 + (HEIGHT / 2) ^ 2)
-	self.threshold = self.radius + 100
+local App = {}
+App.__index = App
+App.SCENES = SCENES
+
+local function has_arg(args, flag)
+	for _, value in ipairs(args or {}) do
+		if value == flag then
+			return true
+		end
+	end
+	return false
+end
+
+function App.new(args)
+	local self = setmetatable({}, App)
+	self.args = args or {}
+	self.time = 0
+	self.scene = nil
+	self.scene_name = nil
+	self.transition = nil
+	self.autosave_t = 0
+	self.initial = "title"
+	if has_arg(self.args, "--editor") then
+		self.initial = "editor"
+	elseif has_arg(self.args, "--worldmap") then
+		self.initial = "worldmap"
+	end
 	return self
 end
 
-function Transition:update(dt)
-	if not self.active then
-		return
-	end
-	self.border_width = self.border_width + 1000 * dt * self.direction
-
-	if self.border_width >= self.threshold then
-		self.direction = -1
-		self.toggle()
-	end
-
-	if self.border_width < 0 then
-		self.active = false
-		self.border_width = 0
-		self.direction = 1
-	end
-end
-
-function Transition:draw()
-	if not self.active then
-		return
-	end
-	-- The hole shrinks to zero, so the screen goes black from the edge in.
-	local hole = math.max(self.radius - self.border_width, 0)
-	love.graphics.stencil(function()
-		love.graphics.circle("fill", self.center.x, self.center.y, hole)
-	end, "replace", 1)
-	love.graphics.setStencilTest("equal", 0)
-	love.graphics.setColor(0, 0, 0, 1)
-	love.graphics.rectangle("fill", 0, 0, WIDTH, HEIGHT)
-	love.graphics.setStencilTest()
-end
-
-local Main = {}
-Main.__index = Main
-
-function Main.new()
-	local self = setmetatable({}, Main)
-	self:imports()
-
-	self.editor_active = true
-	self.transition = Transition.new(function() self:toggle() end)
-	self.editor = Editor.new(self.land_tiles, function(grid) self:switch(grid) end)
-
-	self.paused = false
-	self.show_fps = false
-	self.fullscreen = false
-	self.font = love.graphics.newFont(28)
-
-	-- A browser does not always allow a custom mouse cursor.
-	if not love.mouse.isCursorSupported or love.mouse.isCursorSupported() then
+function App:boot()
+	love.graphics.setDefaultFilter("nearest", "nearest")
+	UI.init()
+	Input.reset_bindings()
+	Save.load()
+	Assets.load()
+	Effects.init()
+	Audio.load()
+	Audio.apply_volumes()
+	Achievements.init()
+	Skins.refresh(Save.get_profile())
+	LevelData.load_all()
+	-- custom mouse cursor from the original art pack (a browser may refuse it)
+	if love.mouse and love.mouse.isCursorSupported and love.mouse.isCursorSupported() then
 		pcall(function()
-			local cursor_image = love.image.newImageData("graphics/cursors/mouse.png")
-			love.mouse.setCursor(love.mouse.newCursor(cursor_image, 0, 0))
+			local data = love.image.newImageData("graphics/cursors/mouse.png")
+			love.mouse.setCursor(love.mouse.newCursor(data, 0, 0))
 		end)
 	end
-
-	return self
+	self:set_scene(self.initial, nil)
 end
 
-function Main:imports()
-	self.land_tiles = support.import_folder_dict("graphics/terrain/land")
-	self.water_bottom = support.load_image("graphics/terrain/water/water_bottom.png")
-	self.water_top_animation = support.import_folder("graphics/terrain/water/animation")
-
-	self.gold = support.import_folder("graphics/items/gold")
-	self.silver = support.import_folder("graphics/items/silver")
-	self.diamond = support.import_folder("graphics/items/diamond")
-	self.particle = support.import_folder("graphics/items/particle")
-
-	self.palms = {}
-	for _, folder in ipairs(support.folder_names("graphics/terrain/palm")) do
-		self.palms[folder] = support.import_folder("graphics/terrain/palm/" .. folder)
+function App:go(name, params, style)
+	if not SCENES[name] then
+		error("Unknown scene: " .. tostring(name))
 	end
-
-	self.spikes = support.load_image("graphics/enemies/spikes/spikes.png")
-
-	self.tooth = {}
-	for _, folder in ipairs(support.folder_names("graphics/enemies/tooth")) do
-		self.tooth[folder] = support.import_folder("graphics/enemies/tooth/" .. folder)
-	end
-
-	self.shell = {}
-	for _, folder in ipairs(support.folder_names("graphics/enemies/shell_left")) do
-		self.shell[folder] = support.import_folder("graphics/enemies/shell_left/" .. folder)
-	end
-
-	self.pearl = support.load_image("graphics/enemies/pearl/pearl.png")
-
-	self.player_graphics = {}
-	for _, folder in ipairs(support.folder_names("graphics/player")) do
-		self.player_graphics[folder] = support.import_folder("graphics/player/" .. folder)
-	end
-
-	self.clouds = support.import_folder("graphics/clouds")
-
-	self.level_sounds = {
-		coin = love.audio.newSource("audio/coin.wav", "static"),
-		hit = love.audio.newSource("audio/hit.wav", "static"),
-		jump = love.audio.newSource("audio/jump.wav", "static"),
-		music = love.audio.newSource("audio/SuperHero.ogg", "stream"),
-	}
-	self.level_sounds.music:setLooping(true)
-
-	self.assets = {
-		land = self.land_tiles,
-		water_bottom = self.water_bottom,
-		water_top = self.water_top_animation,
-		gold = self.gold,
-		silver = self.silver,
-		diamond = self.diamond,
-		particle = self.particle,
-		palms = self.palms,
-		spikes = self.spikes,
-		tooth = self.tooth,
-		shell = self.shell,
-		player = self.player_graphics,
-		pearl = self.pearl,
-		clouds = self.clouds,
-	}
-end
-
-function Main:toggle()
-	self.editor_active = not self.editor_active
-	if self.editor_active then
-		self.editor.editor_music:play()
-	end
-end
-
-function Main:switch(grid)
-	self.transition.active = true
-	if grid then
-		self.level = Level.new(grid, function() self:switch() end, self.assets, self.level_sounds)
-	end
-end
-
-function Main:toggle_display_mode()
-	self.fullscreen = not self.fullscreen
-	-- A browser can refuse fullscreen. Then the window stays as it is.
-	local ok = pcall(love.window.setFullscreen, self.fullscreen, "desktop")
-	if not ok then
-		self.fullscreen = not self.fullscreen
-	end
-end
-
-function Main:update(dt)
-	self.transition:update(dt)
-
-	if self.paused then
+	if self.transition then
 		return
 	end
+	self.transition = Effects.Transition.new(function()
+		self:set_scene(name, params)
+	end, style or "circle", 3.0)
+end
 
-	if self.editor_active then
-		self.editor:update(dt)
-	else
-		self.level:update(dt)
+function App:set_scene(name, params)
+	local module_path = SCENES[name]
+	local Builder = require(module_path)
+	self.scene_name = name
+	self.scene = Builder.new(self, params or {})
+	self.transition_grace = 0.25
+end
+
+function App:quit()
+	Save.save()
+	love.event.quit(0)
+end
+
+function App:update(dt)
+	dt = math.min(dt, 1 / 30)
+	self.time = self.time + dt
+	Input.update(dt)
+	Effects.update(dt)
+	UI.update_toasts(dt)
+	if self.transition then
+		self.transition:update(dt)
+		if not self.transition.active then
+			self.transition = nil
+		end
+	end
+	if self.scene and self.scene.update then
+		self.scene:update(dt)
+	end
+	-- finish the frame's input edges after the scene has read them
+	Input.end_frame()
+	self.autosave_t = self.autosave_t + dt
+	if self.autosave_t > 10 then
+		self.autosave_t = 0
+		Save.flush()
 	end
 end
 
-function Main:draw_pause()
-	love.graphics.setColor(0, 0, 0, 130 / 255)
-	love.graphics.rectangle("fill", 0, 0, WIDTH, HEIGHT)
+function App:draw_fps()
+	local profile = Save.get_profile()
+	local text = string.format("FPS %d", love.timer.getFPS())
+	if self.scene_name == "play" and self.scene and self.scene.world then
+		local world = self.scene.world
+		text = text .. string.format("  |  %s  |  entities %d  |  cols %d rows %d", tostring(world.levelId or world.layout.meta and world.layout.meta.name or "custom"),
+			#world.enemies + #world.pickups + #world.blocks, world.cols, world.rows)
+	end
+	love.graphics.setFont(UI.font(13))
+	local width = UI.font(13):getWidth(text) + 16
+	love.graphics.setColor(0, 0, 0, 0.55)
+	love.graphics.rectangle("fill", 8, H - 30, width, 22, 5, 5)
+	love.graphics.setColor(0.6, 1, 0.7, 1)
+	love.graphics.print(text, 16, H - 26)
 	love.graphics.setColor(1, 1, 1, 1)
-	love.graphics.setFont(self.font)
-	local text = "PAUSED - press P to continue"
-	local font = love.graphics.getFont()
-	love.graphics.print(text, (WIDTH - font:getWidth(text)) / 2, (HEIGHT - font:getHeight()) / 2)
 end
 
-function Main:draw_fps()
-	if not self.show_fps then
+function App:draw()
+	love.graphics.setColor(1, 1, 1, 1)
+	if self.scene then
+		self.scene:draw()
+	end
+	UI.draw_toasts()
+	if self.transition then
+		self.transition:draw()
+	end
+	if Save.get_option("show_fps") then
+		self:draw_fps()
+	end
+	if Save.get_option("high_contrast") and self.scene_name ~= "play" then
+		-- a gentle darkening keeps menu text readable on bright backdrops
+		love.graphics.setColor(0.02, 0.03, 0.06, 0.18)
+		love.graphics.rectangle("fill", 0, 0, W, H)
+		love.graphics.setColor(1, 1, 1, 1)
+	end
+end
+
+function App:toggle_fullscreen()
+	local value = not Save.get_option("fullscreen")
+	local ok = pcall(love.window.setFullscreen, value, "desktop")
+	if ok then
+		Save.set_option("fullscreen", value)
+	else
+		UI.toast("Fullscreen is not available here.", {kind = "warn", duration = 2})
+	end
+	Audio.play("select")
+end
+
+function App:keypressed(key)
+	if key == "f11" then
+		self:toggle_fullscreen()
 		return
 	end
-	love.graphics.setColor(1, 1, 1, 1)
-	love.graphics.setFont(self.font)
-	love.graphics.print("FPS: " .. love.timer.getFPS(), 10, 10)
-end
-
-function Main:draw()
-	love.graphics.setColor(1, 1, 1, 1)
-	if self.editor_active then
-		self.editor:draw()
-	else
-		self.level:draw()
-	end
-	self.transition:draw()
-	if self.paused then
-		self:draw_pause()
-	end
-	self:draw_fps()
-end
-
-function Main:keypressed(key)
-	if key == "p" then
-		self.paused = not self.paused
-	elseif key == "f3" then
-		self.show_fps = not self.show_fps
-	elseif key == "f11" then
-		self:toggle_display_mode()
-	elseif self.paused then
+	if key == "f3" then
+		Save.set_option("show_fps", not Save.get_option("show_fps"))
 		return
-	elseif self.editor_active then
-		self.editor:keypressed(key)
-	else
-		self.level:keypressed(key)
+	end
+	if self.scene and self.scene.keypressed then
+		self.scene:keypressed(key)
 	end
 end
 
-function Main:mousepressed(x, y, button)
-	if not self.paused and self.editor_active then
-		self.editor:mousepressed(x, y, button)
+function App:keyreleased(key)
+	if self.scene and self.scene.keyreleased then
+		self.scene:keyreleased(key)
 	end
 end
 
-function Main:mousereleased(x, y, button)
-	if not self.paused and self.editor_active then
-		self.editor:mousereleased(button)
+function App:mousepressed(x, y, button)
+	if self.scene and self.scene.mousepressed then
+		self.scene:mousepressed(x, y, button)
 	end
 end
 
-function Main:wheelmoved(dy)
-	if not self.paused and self.editor_active then
-		self.editor:wheelmoved(dy)
+function App:mousereleased(x, y, button)
+	if self.scene and self.scene.mousereleased then
+		self.scene:mousereleased(x, y, button)
 	end
 end
 
-local game
+function App:wheelmoved(dx, dy)
+	if self.scene and self.scene.wheelmoved then
+		self.scene:wheelmoved(dy)
+	end
+end
 
-function love.load()
+function App:textinput(text)
+	if self.scene and self.scene.textinput then
+		self.scene:textinput(text)
+	end
+end
+
+-- LÖVE callbacks --------------------------------------------------------------
+
+local game = nil
+
+function love.load(args)
 	love.graphics.setDefaultFilter("nearest", "nearest")
-	game = Main.new()
+	local app = App.new(args or {})
+	app:boot()
+	if has_arg(args or {}, "--selftest") then
+		game = nil
+		local ok, result = xpcall(function()
+			return require("selftest").run(app)
+		end, debug.traceback)
+		if not ok then
+			print("[selftest] ERROR: " .. tostring(result))
+			love.event.quit(1)
+			return
+		end
+		print("[selftest] finished with code " .. tostring(result))
+		love.event.quit(tonumber(result) or 0)
+		return
+	end
+	game = app
+	print("PirateMaker ready: 6 worlds, " .. #LevelData.level_order .. " story levels, " .. #settings.EDITOR_DATA .. " editor pieces.")
 end
 
 function love.update(dt)
-	game:update(math.min(dt, 1 / 30))
+	if not game then
+		return
+	end
+	local ok, err = xpcall(function() game:update(dt) end, debug.traceback)
+	if not ok then
+		print("Update error: " .. tostring(err))
+		game = nil
+	end
 end
 
 function love.draw()
-	game:draw()
+	if game and game.scene then
+		local ok, err = xpcall(function() game:draw() end, debug.traceback)
+		if not ok then
+			print("Draw error: " .. tostring(err))
+			love.graphics.setColor(0, 0, 0, 1)
+			love.graphics.rectangle("fill", 0, 0, W, H)
+			love.graphics.setColor(1, 0.6, 0.6, 1)
+			love.graphics.setFont(UI.font(14))
+			love.graphics.printf("Draw error:\n" .. tostring(err), 20, 20, W - 40)
+			love.graphics.setColor(1, 1, 1, 1)
+			game = nil
+		end
+	end
 end
 
-function love.keypressed(key)
-	game:keypressed(key)
+function love.keypressed(key, scancode, isrepeat)
+	Input.keypressed(key)
+	if isrepeat then
+		return
+	end
+	if game then
+		game:keypressed(key)
+	end
+end
+
+function love.keyreleased(key)
+	Input.keyreleased(key)
+	if game then
+		game:keyreleased(key)
+	end
 end
 
 function love.mousepressed(x, y, button)
-	game:mousepressed(x, y, button)
+	Input.mousepressed(x, y, button)
+	if game then
+		game:mousepressed(x, y, button)
+	end
 end
 
 function love.mousereleased(x, y, button)
-	game:mousereleased(x, y, button)
+	Input.mousereleased(x, y, button)
+	if game then
+		game:mousereleased(x, y, button)
+	end
+end
+
+function love.mousemoved(x, y, dx, dy)
+	Input.mousemoved(x, y)
 end
 
 function love.wheelmoved(dx, dy)
-	game:wheelmoved(dy)
+	Input.wheelmoved(dx, dy)
+	if game then
+		game:wheelmoved(dx, dy)
+	end
 end
+
+function love.textinput(text)
+	if game then
+		game:textinput(text)
+	end
+end
+
+function love.focus(f)
+	if not f then
+		Input.focus_lost()
+	end
+end
+
+function love.joystickadded(joystick)
+	Input.joystick_added(joystick)
+end
+
+function love.joystickremoved(joystick)
+	Input.joystick_removed(joystick)
+end
+
+function love.gamepadpressed(joystick, button)
+	Input.gamepadpressed(joystick, button)
+end
+
+function love.gamepadreleased(joystick, button)
+	Input.gamepadreleased(joystick, button)
+end
+
+function love.joystickpressed(joystick, button)
+	Input.gamepadpressed(joystick, button)
+end
+
+function love.joystickreleased(joystick, button)
+	Input.gamepadreleased(joystick, button)
+end
+
+function love.quit()
+	if Save.loaded then
+		Save.save()
+	end
+	return false
+end
+
+return App

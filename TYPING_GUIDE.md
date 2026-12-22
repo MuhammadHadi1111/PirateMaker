@@ -1,7 +1,7 @@
-# How to type Level Loom by hand
+# How to type PirateMaker by hand
 
 You can type the whole game yourself. This page gives the method.
-The game is 10 Lua files in the `code/` folder. That is small.
+The game began as Level Loom, which was 9 Lua files. PirateMaker keeps those files and adds the folders `code/core/`, `code/gameplay/`, `code/levels/` and `code/scenes/`. Type the original files first, then add the folders one at a time, using the order in [CODING_ORDER.md](CODING_ORDER.md).
 
 ## The rules
 

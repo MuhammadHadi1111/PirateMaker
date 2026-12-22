@@ -1,7 +1,7 @@
-# Level Loom - the graphics folder
+# PirateMaker - the graphics folder
 
 This folder holds every image. All images are PNG files with a transparent background.
-The code loads a whole folder with `support.import_folder` (a list) or `support.import_folder_dict` (a table by file name), or one file with `support.load_image`.
+The code loads images through `code/core/assets.lua`, which reads whole folders and caches frames for the levels, the editor and the menus. Some tiles, enemies, bosses and effects are also drawn directly with shapes in code, so the game adds no new image files.
 The paths start at the project folder, so every one starts with `graphics/`, for example `graphics/menu/land.png`.
 
 The artwork is from Pixelfrog: https://pixelfrog-assets.itch.io/treasure-hunters (CC0).
