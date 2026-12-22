@@ -581,7 +581,7 @@ end
 
 local function check_scenes(app)
 	print("== Menu scenes: create, update, draw ==")
-	local names = {"title", "saveslots", "worldmap", "levelselect", "bossrush", "guide", "options", "jukebox", "controls", "achievements", "stats", "leaderboard", "costumes", "credits", "tutorial", "custom"}
+	local names = {"title", "saveslots", "worldmap", "levelselect", "bossrush", "guide", "lore", "quests", "challenges", "options", "jukebox", "controls", "achievements", "stats", "leaderboard", "costumes", "credits", "tutorial", "custom"}
 	for _, name in ipairs(names) do
 		clear_input()
 		local ok, err = xpcall(function()

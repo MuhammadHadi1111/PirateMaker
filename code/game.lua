@@ -24,6 +24,9 @@ local SCENES = {
 	tutorial = "scenes.tutorial",
 	bossrush = "scenes.bossrush",
 	guide = "scenes.guide",
+	lore = "scenes.lore",
+	quests = "scenes.quests",
+	challenges = "scenes.challenges",
 	options = "scenes.options",
 	jukebox = "scenes.jukebox",
 	controls = "scenes.controls",
@@ -78,6 +81,19 @@ function App:boot()
 	Achievements.init()
 	Skins.refresh(Save.get_profile())
 	LevelData.load_all()
+	-- load the extra content modules so they are part of the running game
+	require("core.lore")
+	require("core.codex")
+	require("core.quests")
+	require("core.challenges")
+	require("core.biomes")
+	require("core.weather")
+	require("core.recipes")
+	require("core.dialogue")
+	require("core.tales")
+	require("core.songs")
+	require("core.legends")
+	require("core.proverbs")
 	-- custom mouse cursor from the original art pack (a browser may refuse it)
 	if love.mouse and love.mouse.isCursorSupported and love.mouse.isCursorSupported() then
 		pcall(function()

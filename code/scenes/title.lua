@@ -54,6 +54,10 @@ function Title.new(app)
 			{label = "Level Select", desc = "Replay any level you have unlocked and chase a better score.", action = go("levelselect")},
 			{label = "Boss Rush", desc = "Fight every boss in a row. Opens after your first boss win.", action = function() self:open_bossrush() end},
 			{label = "Field Guide", desc = "The Pirate Almanac: enemies, traps, pickups, bosses and worlds.", action = go("guide")},
+
+			{label = "Lore", desc = "Stories, people, places and the deep archive.", action = go("lore")},
+			{label = "Quests", desc = "Long tasks for patient pirates.", action = go("quests")},
+			{label = "Challenges", desc = "Short goals that refresh each day.", action = go("challenges")},
 			{label = "Custom Levels", desc = "Play, edit or share the levels you built in the editor.", action = go("custom")},
 			{label = "Tutorials", desc = "Six short lessons on movement, combat, power-ups and tricks.", action = go("tutorial")},
 			{label = "Level Editor", desc = "Build your own level with 53 pieces, then playtest it.", action = function() app:go("editor") end},
