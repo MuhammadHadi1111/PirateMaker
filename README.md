@@ -1,9 +1,9 @@
-# PirateMaker
+# Level Loom
 
 A Mario Maker style platform game with a full level editor, built in Lua for LÖVE 11.4 or newer.
 Build a level, press Enter, play it. Or sail through a six world story with 36 handcrafted levels, six bosses, power-ups, unlockables and a Field Guide.
 
-PirateMaker grows out of **Level Loom**, a small editor and one-level game by Christian Koch / Clear Code (public domain / CC0). All of that foundation still works: the original items keep their numbers, the original editor pieces keep their slots, the original artwork and music are reused, and the original `SuperHero.ogg` and `Explorer.ogg` tracks are still played.
+Level Loom grows out of a small editor and one-level game by Christian Koch / Clear Code (public domain / CC0). All of that foundation still works: the original items keep their numbers, the original editor pieces keep their slots, the original artwork and music are reused, and the original `SuperHero.ogg` and `Explorer.ogg` tracks are still played.
 
 ## What is in the game
 
@@ -44,7 +44,7 @@ PirateMaker grows out of **Level Loom**, a small editor and one-level game by Ch
 - Options: master, music and sound volumes; fullscreen; screen shake; screen flash; weather; FPS counter; hints; high contrast; key bindings; reset.
 - Music Room and Sound Test inside Options: 12 music tracks and 44 sound effects to listen to.
 - Full controller support with D-pad or stick, A to jump and confirm, X or right shoulder to run, Start to pause and B to go back.
-- Everything is stored in one JSON save file in the LÖVE save folder (`piratemaker_save.json`).
+- Everything is stored in one JSON save file in the LÖVE save folder (`levelloom_save.json`).
 
 ## Folder layout
 
@@ -101,14 +101,14 @@ Cupid runs LÖVE 12, so the code does not set a LÖVE version. The same files ru
 Make a zip file of the project. Put `main.lua` and `conf.lua` at the top of the zip, with the folders below them:
 
 ```
-zip -r piratemaker.zip main.lua conf.lua code graphics audio
+zip -r levelloom.zip main.lua conf.lua code graphics audio
 ```
 
 Then do this in the Cupid editor:
 
 1. Open https://cupid.hackclub.com/editor/ and sign in.
 2. Click the project name in the top bar, then **Import** and **Open .love / .zip as new project...**.
-3. Pick `piratemaker.zip` and click **Run** (or press `F5`).
+3. Pick `levelloom.zip` and click **Run** (or press `F5`).
 
 Click inside the game screen before you press a key, so the game gets your input.
 A browser starts no sound until you click the screen. Click once, and the music plays.

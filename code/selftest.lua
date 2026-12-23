@@ -659,7 +659,7 @@ end
 
 function Selftest.run(app)
 	passed, failed, failures = 0, 0, {}
-	print("== PirateMaker self test ==")
+	print("== Level Loom self test ==")
 	print("LÖVE " .. tostring(love.getVersion and select(1, love.getVersion()) or "?") .. "  |  " .. tostring(love.graphics.getRendererInfo()))
 	syntax_check()
 	if failed > 0 then

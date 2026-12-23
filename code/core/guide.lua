@@ -130,7 +130,7 @@ Guide.entries = {
 		where = "Title -> Save Slots", glyph = "3", color = {0.98, 0.8, 0.42},
 		desc = "Three save slots hold three separate captains. Each slot keeps its own progress, records, leaderboards, statistics, costumes, badges and Field Guide.",
 		tips = {"Pick a slot on the Save Slots screen to make it the active one.", "Erasing a slot starts a fresh captain in it.", "The game saves by itself while you play and again when you quit."},
-		stats = {{"Slots", "3"}, {"File", "piratemaker_save.json"}},
+		stats = {{"Slots", "3"}, {"File", "levelloom_save.json"}},
 	},
 	{
 		id = "handbook_keys", cat = "basics", name = "Keyboard Controls",
@@ -577,7 +577,7 @@ Guide.entries = {
 		id = "world_1", cat = "world", name = "Palm Cove",
 		where = "World 1", glyph = "1", color = {0.98, 0.80, 0.42},
 		desc = "Sunny shores and shallow secrets. Start the voyage on warm sand. Learn to jump, stomp and swim before the Kraken wakes in its grotto.",
-		tips = {"Boss: The Kraken in 1-B Kraken Grotto.", "Watch for pearl shells and charger crabs on the beach.", "The music is the classic PirateMaker tune."},
+		tips = {"Boss: The Kraken in 1-B Kraken Grotto.", "Watch for pearl shells and charger crabs on the beach.", "The music is the classic Level Loom tune."},
 		stats = {{"Levels", "6"}, {"Boss", "The Kraken"}, {"Theme", "Beach, water, palm trees"}},
 	},
 	{

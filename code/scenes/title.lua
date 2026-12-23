@@ -66,7 +66,7 @@ function Title.new(app)
 			{label = "Statistics", desc = "Your full record of coins, stomps, bosses and play time.", action = go("stats")},
 			{label = "Leaderboards", desc = "Local best runs for every level.", action = go("leaderboard")},
 			{label = "Options & Controls", desc = "Sound, screen effects, key bindings and controller info.", action = go("options")},
-			{label = "Credits", desc = "Who made PirateMaker and what it is built on.", action = go("credits")},
+			{label = "Credits", desc = "Who made Level Loom and what it is built on.", action = go("credits")},
 			{label = "Quit", desc = "Save and leave the game.", action = function() app:quit() end},
 		},
 	})
@@ -109,9 +109,9 @@ function Title:draw_logo()
 	local bob = math.sin(self.t * 1.6) * 5
 	local x, y = 64, 74 + bob
 	-- gold plate behind the logo
-	UI.print("PIRATEMAKER", x + 6, y + 7, 74, {0.05, 0.03, 0.02, 0.7})
-	UI.print("PIRATEMAKER", x + 4, y + 5, 74, UI.colors.gold_dark)
-	UI.print("PIRATEMAKER", x, y, 74, UI.colors.gold)
+	UI.print("LEVEL LOOM", x + 6, y + 7, 74, {0.05, 0.03, 0.02, 0.7})
+	UI.print("LEVEL LOOM", x + 4, y + 5, 74, UI.colors.gold_dark)
+	UI.print("LEVEL LOOM", x, y, 74, UI.colors.gold)
 	UI.print(settings.GAME_SUBTITLE, x + 6, y + 98, 22, {0.96, 0.93, 0.84, 0.95})
 	-- small star on the logo
 	local twinkle = 0.7 + 0.3 * math.sin(self.t * 3)

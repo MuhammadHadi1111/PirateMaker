@@ -1,4 +1,4 @@
-# PirateMaker - the audio folder
+# Level Loom - the audio folder
 
 This folder holds the 5 recorded sound files from the original game. `code/core/audio.lua` loads these files and also synthesizes every other music track and sound effect in Lua when the game starts.
 The paths start at the project folder, the folder with `main.lua`.

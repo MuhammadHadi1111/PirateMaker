@@ -7,7 +7,7 @@ local Input = require("core.input")
 
 local Save = {}
 
-Save.FILE_NAME = "piratemaker_save.json"
+Save.FILE_NAME = "levelloom_save.json"
 Save.VERSION = 2
 Save.SLOT_COUNT = 3
 Save.LEVEL_DIR = "levels"

@@ -1,8 +1,8 @@
 function love.conf(t)
-	t.identity = "piratemaker"
+	t.identity = "levelloom"
 	-- There is no t.version line on purpose. The game targets LÖVE 11.4 on a
 	-- computer and LÖVE 12 in the browser editor on cupid.hackclub.com.
-	t.window.title = "PirateMaker"
+	t.window.title = "Level Loom"
 	t.window.width = 1280
 	t.window.height = 720
 	t.window.vsync = 1

@@ -1,4 +1,4 @@
-# PirateMaker - the code folder
+# Level Loom - the code folder
 
 This folder holds the whole game. `main.lua` at the top of the project puts `code/` on the require path, and `code/game.lua` starts everything.
 Every Lua file is loaded with `require` using a path from this folder, for example `require("core.save")` or `require("gameplay.player")`.
@@ -37,7 +37,7 @@ love . --selftest
 | --- | --- |
 | `json.lua` | A small JSON encoder and decoder for the save file, custom levels and share codes. |
 | `input.lua` | Keyboard, mouse and controller input in actions: left, right, up, down, jump, run, confirm, back, pause. Stores the key bindings. |
-| `save.lua` | Three save slots, options, records, statistics, leaderboards, achievements, costumes, tutorials, Field Guide sightings, Boss Rush records, custom level files. Writes `piratemaker_save.json`. |
+| `save.lua` | Three save slots, options, records, statistics, leaderboards, achievements, costumes, tutorials, Field Guide sightings, Boss Rush records, custom level files. Writes `levelloom_save.json`. |
 | `audio.lua` | Builds every music track and sound effect in Lua at load time (with two recorded `.ogg` tracks added), handles volume, fades, pause, and the music intensity layer. |
 | `assets.lua` | Loads and caches images and animation frames for the original sprites and the new drawing code. |
 | `camera.lua` | Follows the player, clamps to the level, zooms into boss arenas, checks `visible(x, y, w, h)`. |

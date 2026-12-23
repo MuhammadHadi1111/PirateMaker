@@ -84,7 +84,7 @@ function LevelCode.decode(code)
 	code = code:gsub("%s+", "")
 	local prefix, rest = code:match("^([%w]+):(.+)$")
 	if prefix ~= LevelCode.PREFIX then
-		return nil, "This is not a PirateMaker level code"
+		return nil, "This is not a Level Loom level code"
 	end
 	local body, sum = rest:match("^([%w%+/=]+)%.(%x%x%x%x)$")
 	if not body then

@@ -3,7 +3,7 @@
 
 local settings = {}
 
-settings.GAME_TITLE = "PirateMaker"
+settings.GAME_TITLE = "Level Loom"
 settings.GAME_SUBTITLE = "Build it. Sail it. Conquer the seas."
 
 settings.TILE_SIZE = 64
@@ -39,7 +39,7 @@ settings.EDITOR_DATA = {
 	{style = "palm_bg", type = "object", menu = "palm bg", menu_surf = "graphics/menu/left_bg.png",           preview = "graphics/preview/left_bg.png",           graphics = "graphics/terrain/palm/left_bg"},
 	{style = "palm_bg", type = "object", menu = "palm bg", menu_surf = "graphics/menu/right_bg.png",          preview = "graphics/preview/right_bg.png",          graphics = "graphics/terrain/palm/right_bg"},
 
-	-- Blocks and platforms (added in PirateMaker).
+	-- Blocks and platforms (added in Level Loom).
 	{style = "block",    block = "brick",    type = "tile", menu = "terrain", menu_surf = nil, preview = nil, graphics = nil, label = "Brick",        glyph = "B", color = {0.78, 0.42, 0.28}},
 	{style = "block",    block = "steel",    type = "tile", menu = "terrain", menu_surf = nil, preview = nil, graphics = nil, label = "Steel",        glyph = "X", color = {0.55, 0.6, 0.7}},
 	{style = "block",    block = "ice",      type = "tile", menu = "terrain", menu_surf = nil, preview = nil, graphics = nil, label = "Ice",          glyph = "I", color = {0.55, 0.85, 1.0}},
@@ -54,7 +54,7 @@ settings.EDITOR_DATA = {
 	{style = "platform", platform = "spring", type = "tile", menu = "terrain", menu_surf = nil, preview = nil, graphics = nil, label = "Springboard", glyph = "!", color = {0.9, 0.45, 0.42}},
 	{style = "lava",     type = "tile",      menu = "terrain", menu_surf = nil, preview = nil, graphics = nil, label = "Lava",         glyph = "L", color = {1.0, 0.42, 0.12}},
 
-	-- Pickups (added in PirateMaker).
+	-- Pickups (added in Level Loom).
 	{style = "coin",     type = "tile", menu = "coin", menu_surf = nil, preview = nil, graphics = nil, label = "Star Coin",  glyph = "*", color = {1.0, 0.86, 0.3}, pickup = "star"},
 	{style = "pickup",   type = "tile", menu = "coin", menu_surf = nil, preview = nil, graphics = nil, label = "Heart",      glyph = "+", color = {0.92, 0.32, 0.36}, pickup = "heart"},
 	{style = "pickup",   type = "tile", menu = "coin", menu_surf = nil, preview = nil, graphics = nil, label = "Power Up",   glyph = "?", color = {0.4, 0.85, 0.55}, pickup = "powerup"},

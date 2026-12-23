@@ -60,7 +60,7 @@ function Custom:rebuild()
 	})
 	table.insert(items, {
 		label = "Import Share Code",
-		desc = "Paste a PirateMaker level code to add that level to your list.",
+		desc = "Paste a Level Loom level code to add that level to your list.",
 		action = function()
 			self.mode = "import"
 			self.code_text = ""

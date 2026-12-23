@@ -15,7 +15,7 @@ Jukebox.__index = Jukebox
 
 -- Every music track of the game, in the order of the story.
 Jukebox.TRACKS = {
-	{id = "title", name = "PirateMaker Title", desc = "The main menu theme. Bright, bouncy and welcoming."},
+	{id = "title", name = "Level Loom Title", desc = "The main menu theme. Bright, bouncy and welcoming."},
 	{id = "map", name = "Sailing the Map", desc = "Plays on the world map while you pick the next stop."},
 	{id = "tutorial", name = "Lesson Time", desc = "Short and cheerful music for the tutorial lessons."},
 	{id = "classic", name = "Palm Cove (Classic)", desc = "World 1 and sunny shores. The original adventure tune."},

@@ -1,4 +1,4 @@
-# PirateMaker - the graphics folder
+# Level Loom - the graphics folder
 
 This folder holds every image. All images are PNG files with a transparent background.
 The code loads images through `code/core/assets.lua`, which reads whole folders and caches frames for the levels, the editor and the menus. Some tiles, enemies, bosses and effects are also drawn directly with shapes in code, so the game adds no new image files.

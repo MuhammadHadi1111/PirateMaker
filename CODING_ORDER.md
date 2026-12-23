@@ -1,9 +1,9 @@
-# PirateMaker - the order to read and code the files
+# Level Loom - the order to read and code the files
 
 This file gives one order for the whole project.
 Follow it from the first line to the last. A file mainly uses files that come before it, so you meet each name first in the place where it is made.
 
-The game began as **Level Loom** (9 Lua files plus `main.lua`). PirateMaker keeps those files and their roles, and adds four folders below `code/`. If you typed Level Loom before, you can skip straight to step 3.
+The game began as a small 9-file editor and one-level game (plus `main.lua`). Level Loom keeps those files and their roles, and adds four folders below `code/`. If you typed the original game before, you can skip straight to step 3.
 
 ## Step 1 - the three asset folders
 

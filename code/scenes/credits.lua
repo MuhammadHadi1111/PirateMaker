@@ -1,4 +1,4 @@
--- Credits: the people and tools behind PirateMaker, plus controls summary.
+-- Credits: the people and tools behind Level Loom, plus controls summary.
 
 local settings = require("settings")
 local UI = require("core.ui")
@@ -12,11 +12,11 @@ local Credits = {}
 Credits.__index = Credits
 
 local LINES = {
-	{"PIRATEMAKER", 30, "gold"},
+	{"LEVEL LOOM", 30, "gold"},
 	{"Build it. Sail it. Conquer the seas.", 18, "cream"},
 	{"", 12, "muted"},
 	{"DESIGN AND CODE", 16, "teal"},
-	{"The PirateMaker crew", 17, "cream"},
+	{"The Level Loom crew", 17, "cream"},
 	{"Built on the original Level Loom editor idea", 15, "muted"},
 	{"and grown into a full platform adventure.", 15, "muted"},
 	{"", 10, "muted"},
@@ -82,7 +82,7 @@ end
 
 function Credits:draw()
 	Common.backdrop(self.app, "citadel", 0.7)
-	Common.header("Credits", "PirateMaker is a complete pirate platformer and level maker.")
+	Common.header("Credits", "Level Loom is a complete pirate platformer and level maker.")
 	local y = H - 80 - self.scroll + 80
 	local colors = {
 		gold = UI.colors.gold, cream = UI.colors.cream, muted = UI.colors.muted, teal = UI.colors.teal,

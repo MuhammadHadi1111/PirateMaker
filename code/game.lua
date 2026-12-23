@@ -1,4 +1,4 @@
--- PirateMaker entry point: imports, save loading, scene switching with
+-- Level Loom entry point: imports, save loading, scene switching with
 -- transitions, global keys and the LÖVE callbacks.
 
 local settings = require("settings")
@@ -268,7 +268,7 @@ function love.load(args)
 		return
 	end
 	game = app
-	print("PirateMaker ready: 6 worlds, " .. #LevelData.level_order .. " story levels, " .. #settings.EDITOR_DATA .. " editor pieces.")
+	print("Level Loom ready: 6 worlds, " .. #LevelData.level_order .. " story levels, " .. #settings.EDITOR_DATA .. " editor pieces.")
 end
 
 function love.update(dt)
